@@ -1,0 +1,281 @@
+<script setup lang="tsx">
+import { reactive, ref } from 'vue';
+import type { Ref } from 'vue';
+import { NButton, NPopconfirm, NTag } from 'naive-ui';
+import { useBoolean } from '@sa/hooks';
+import { DeleteMenu, GetAllPages, GetMenuList } from '@/service/api';
+import { useAppStore } from '@/store/modules/app';
+import { useTable, useTableOperate } from '@/hooks/common/table';
+import { $t } from '@/locales';
+import { yesOrNoRecord } from '@/constants/common';
+import { enableStatusRecord, menuTypeRecord } from '@/constants/business';
+import SvgIcon from '@/components/custom/svg-icon.vue';
+import MenuOperateModal, { type OperateType } from './modules/menu-operate-modal.vue';
+
+const appStore = useAppStore();
+
+type LoadingStatus = Record<string, boolean>;
+const deleteLoadingStatus = reactive<LoadingStatus>({});
+
+const { bool: visible, setTrue: openModal } = useBoolean();
+
+const wrapperRef = ref<HTMLElement | null>(null);
+
+const { columns, columnChecks, data, loading, pagination, getData, getDataByPage } = useTable({
+  apiFn: GetMenuList,
+  columns: () => [
+    {
+      type: 'selection',
+      align: 'center',
+      width: 48
+    },
+    {
+      key: 'menuType',
+      title: $t('page.manage.menu.menuType'),
+      align: 'center',
+      width: 80,
+      render: row => {
+        const tagMap: Record<Api.Manage.MenuType, NaiveUI.ThemeColor> = {
+          1: 'default',
+          2: 'primary',
+          3: 'primary'
+        };
+
+        const label = $t(menuTypeRecord[row.menuType]);
+
+        return <NTag type={tagMap[row.menuType]}>{label}</NTag>;
+      }
+    },
+    {
+      key: 'menuName',
+      title: () => <span style="padding-left: 24px">{$t('page.manage.menu.menuName')}</span>,
+      align: 'left',
+      minWidth: 200,
+      tree: true,
+      render: row => {
+        const { i18nKey, menuName } = row;
+
+        const label = i18nKey ? $t(i18nKey) : menuName;
+
+        return <span>{label}</span>;
+      }
+    },
+    {
+      key: 'icon',
+      title: $t('page.manage.menu.icon'),
+      align: 'center',
+      width: 60,
+      render: row => {
+        const icon = row.iconType === '1' ? row.icon : undefined;
+
+        const localIcon = row.iconType === '2' ? row.icon : undefined;
+
+        return (
+          <div class="flex-center">
+            <SvgIcon icon={icon} localIcon={localIcon} class="text-icon" />
+          </div>
+        );
+      }
+    },
+    {
+      key: 'routeName',
+      title: $t('page.manage.menu.routeName'),
+      align: 'center',
+      minWidth: 120
+    },
+    {
+      key: 'routePath',
+      title: $t('page.manage.menu.routePath'),
+      align: 'center',
+      minWidth: 120
+    },
+    {
+      key: 'status',
+      title: $t('page.manage.menu.menuStatus'),
+      align: 'center',
+      width: 80,
+      render: row => {
+        if (row.status === null) {
+          return null;
+        }
+
+        const tagMap: Record<Api.Common.EnableStatus, NaiveUI.ThemeColor> = {
+          1: 'success',
+          2: 'warning'
+        };
+
+        const label = $t(enableStatusRecord[row.status]);
+
+        return <NTag type={tagMap[row.status]}>{label}</NTag>;
+      }
+    },
+    {
+      key: 'hideInMenu',
+      title: $t('page.manage.menu.hideInMenu'),
+      align: 'center',
+      width: 80,
+      render: row => {
+        const hide: CommonType.YesOrNo = row.hideInMenu ? 'Y' : 'N';
+
+        const tagMap: Record<CommonType.YesOrNo, NaiveUI.ThemeColor> = {
+          Y: 'error',
+          N: 'default'
+        };
+
+        const label = $t(yesOrNoRecord[hide]);
+
+        return <NTag type={tagMap[hide]}>{label}</NTag>;
+      }
+    },
+    {
+      key: 'order',
+      title: $t('page.manage.menu.order'),
+      align: 'center',
+      width: 60
+    },
+    {
+      key: 'operate',
+      title: $t('common.operate'),
+      align: 'center',
+      width: 230,
+      render: row => (
+        <div class="flex-center justify-end gap-8px">
+          {row.menuType === '1' && (
+            <NButton type="primary" ghost size="small" onClick={() => handleAddChildMenu(row)}>
+              {$t('page.manage.menu.addChildMenu')}
+            </NButton>
+          )}
+          {row.menuType === '2' && (
+            <NButton type="primary" ghost size="small" onClick={() => handleAddChildMenu(row)}>
+              {$t('page.manage.menu.addChildMenu')}
+            </NButton>
+          )}
+          <NButton type="primary" ghost size="small" onClick={() => handleEdit(row)}>
+            {$t('common.edit')}
+          </NButton>
+          <NPopconfirm onPositiveClick={() => handleDelete(row.uuid)}>
+            {{
+              default: () => $t('common.confirmDelete'),
+              trigger: () => (
+                <NButton loading={deleteLoadingStatus[row.uuid]} type="error" ghost size="small">
+                  {$t('common.delete')}
+                </NButton>
+              )
+            }}
+          </NPopconfirm>
+        </div>
+      )
+    }
+  ]
+});
+
+const { checkedRowKeys, onBatchDeleted, onDeleted } = useTableOperate(data, getData);
+
+const operateType = ref<OperateType>('add');
+
+function handleAdd() {
+  operateType.value = 'add';
+  openModal();
+}
+
+async function handleBatchDelete() {
+  // request
+
+  const uuids: string[] = checkedRowKeys.value.map(uuid => uuid);
+
+  uuids.forEach(uuid => {
+    deleteLoadingStatus[uuid] = true;
+  });
+  const { error } = await DeleteMenu(uuids);
+  uuids.forEach(uuid => {
+    deleteLoadingStatus[uuid] = false;
+  });
+  if (error) return;
+  onBatchDeleted();
+}
+
+async function handleDelete(uuid: string) {
+  // request
+  const uuids: string[] = [uuid];
+  deleteLoadingStatus[uuid] = true;
+  const { error } = await DeleteMenu(uuids);
+  deleteLoadingStatus[uuid] = false;
+  if (error) {
+    return;
+  }
+  onDeleted();
+}
+
+/** the edit menu data or the parent menu data when adding a child menu */
+const editingData: Ref<Api.Manage.Menu | null> = ref(null);
+
+function handleEdit(item: Api.Manage.Menu) {
+  operateType.value = 'edit';
+  editingData.value = { ...item };
+
+  openModal();
+}
+
+function handleAddChildMenu(item: Api.Manage.Menu) {
+  operateType.value = 'addChild';
+
+  editingData.value = { ...item };
+
+  openModal();
+}
+
+const allPages = ref<string[]>([]);
+
+async function getAllPages() {
+  const { data: pages } = await GetAllPages('');
+  allPages.value = pages || [];
+}
+
+function init() {
+  getAllPages();
+}
+
+// init
+init();
+</script>
+
+<template>
+  <div ref="wrapperRef" class="flex-col-stretch gap-16px overflow-hidden lt-sm:overflow-auto">
+    <NCard :title="$t('page.manage.menu.title')" :bordered="false" size="small" class="sm:flex-1-hidden card-wrapper">
+      <template #header-extra>
+        <TableHeaderOperation
+          v-model:columns="columnChecks"
+          :disabled-delete="checkedRowKeys.length === 0"
+          :loading="loading"
+          add-auth="manage:menu:add"
+          delete-auth="manage:menu:delete"
+          @add="handleAdd"
+          @delete="handleBatchDelete"
+          @refresh="getData"
+        />
+      </template>
+      <NDataTable
+        v-model:checked-row-keys="checkedRowKeys"
+        :columns="columns"
+        :data="data"
+        size="small"
+        :flex-height="!appStore.isMobile"
+        :scroll-x="1088"
+        :loading="loading"
+        :row-key="row => row.uuid"
+        remote
+        :pagination="pagination"
+        class="sm:h-full"
+      />
+      <MenuOperateModal
+        v-model:visible="visible"
+        :operate-type="operateType"
+        :row-data="editingData"
+        :all-pages="allPages"
+        @submitted="getDataByPage"
+      />
+    </NCard>
+  </div>
+</template>
+
+<style scoped></style>

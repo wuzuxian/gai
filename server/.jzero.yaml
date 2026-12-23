@@ -1,0 +1,20 @@
+hooks:
+  before:
+    - go install tool
+
+new:
+  home: .template/jzero-admin-plugin
+
+gen:
+  hooks:
+    after:
+      - jzero gen swagger
+
+  style: go_zero
+  git-change: true
+  route2Code: true
+
+  model-driver: mysql
+  model-cache: false
+  model-ignore-columns: ["create_time", "update_time"]
+  model-schema: jzero-admin

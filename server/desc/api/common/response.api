@@ -1,0 +1,12 @@
+syntax = "v1"
+
+info (
+	go_package: "common"
+)
+
+type PageResponse {
+	Current int   `json:"current"`
+	Size    int   `json:"size"`
+	Total   int64 `json:"total"`
+}
+
