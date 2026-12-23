@@ -11,8 +11,8 @@ import (
 	"github.com/jzero-io/jzero-admin/server/internal/errcodes"
 	"github.com/jzero-io/jzero-admin/server/internal/model/ai_model_grants"
 	"github.com/jzero-io/jzero-admin/server/internal/svc"
-	"github.com/jzero-io/jzero-admin/server/internal/utils"
 	types "github.com/jzero-io/jzero-admin/server/internal/types/v1/ai"
+	"github.com/jzero-io/jzero-admin/server/internal/utils"
 )
 
 type ListGrants struct {

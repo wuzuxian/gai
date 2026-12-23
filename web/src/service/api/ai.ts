@@ -137,3 +137,82 @@ export function GetUsageLogs(params?: Api.Ai.UsageLogsSearchParams) {
     params
   });
 }
+
+// ========== 智能体 (Agent) 管理 ==========
+export function GetAgentList(params?: Api.Ai.AiAgentSearchParams) {
+  return request<Api.Ai.AiAgentList>({
+    url: '/api/v1/ai/agents',
+    method: 'get',
+    params
+  });
+}
+
+export function GetAgentDetail(uuid: string) {
+  return request<Api.Ai.AiAgentRecord>({
+    url: `/api/v1/ai/agents/${uuid}`,
+    method: 'get'
+  });
+}
+
+export function CreateAgent(data: Api.Ai.AiAgentCreateRequest) {
+  return request<Api.Ai.AiAgentRecord>({
+    url: '/api/v1/ai/agents',
+    method: 'post',
+    data
+  });
+}
+
+export function UpdateAgent(data: Api.Ai.AiAgentUpdateRequest) {
+  const { uuid, ...payload } = data;
+  return request<Api.Ai.AiAgentRecord>({
+    url: `/api/v1/ai/agents/${uuid}`,
+    method: 'put',
+    data: payload
+  });
+}
+
+export function DeleteAgent(uuid: string) {
+  return request<Api.Common.Empty>({
+    url: `/api/v1/ai/agents/${uuid}`,
+    method: 'delete'
+  });
+}
+
+// ========== 会话 (Session) 管理 ==========
+export function GetSessionList(agentUuid: string, params?: { current?: number; size?: number; title?: string }) {
+  return request<Api.Ai.AiSessionList>({
+    url: `/api/v1/ai/agents/${agentUuid}/sessions`,
+    method: 'get',
+    params
+  });
+}
+
+export function CreateSession(data: Api.Ai.AiSessionCreateRequest) {
+  return request<Api.Ai.AiSessionRecord>({
+    url: `/api/v1/ai/agents/${data.agentUuid}/sessions`,
+    method: 'post',
+    data: { modelCode: data.modelCode }
+  });
+}
+
+export function RenameSession(uuid: string, title: string) {
+  return request<{ uuid: string; title: string }>({
+    url: `/api/v1/ai/sessions/${uuid}/title`,
+    method: 'put',
+    data: { title }
+  });
+}
+
+export function DeleteSession(uuid: string) {
+  return request<Api.Common.Empty>({
+    url: `/api/v1/ai/sessions/${uuid}`,
+    method: 'delete'
+  });
+}
+
+export function GetSessionMessages(uuid: string) {
+  return request<{ records: Api.Ai.AiMessageRecord[] }>({
+    url: `/api/v1/ai/sessions/${uuid}/messages`,
+    method: 'get'
+  });
+}

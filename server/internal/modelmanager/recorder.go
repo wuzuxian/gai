@@ -8,7 +8,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/zeromicro/go-zero/core/logx"
 
-	grantsmodel "github.com/jzero-io/jzero-admin/server/internal/model/ai_model_grants"
+	"github.com/jzero-io/jzero-admin/server/internal/model"
 	usagemodel "github.com/jzero-io/jzero-admin/server/internal/model/ai_model_usage_logs"
 )
 
@@ -21,23 +21,23 @@ type UsageRecorder interface {
 }
 
 type defaultUsageRecorder struct {
-	grantsModel grantsmodel.AiModelGrantsModel
-	usageModel  usagemodel.AiModelUsageLogsModel
-	ch          chan *UsageLogRecord
-	done        chan struct{}
-	closeOnce   sync.Once
+	// Model 数据库模型集合 (扣减配额 + 写流水)
+	Model model.Model
+	ch    chan *UsageLogRecord
+	done  chan struct{}
+	// closeOnce 保证 Close 幂等
+	closeOnce sync.Once
 }
 
 // NewUsageRecorder 创建并启动异步记录协程
-func NewUsageRecorder(grantsModel grantsmodel.AiModelGrantsModel, usageModel usagemodel.AiModelUsageLogsModel, bufferSize int) UsageRecorder {
+func NewUsageRecorder(mdl model.Model, bufferSize int) UsageRecorder {
 	if bufferSize <= 0 {
 		bufferSize = 1024
 	}
 	r := &defaultUsageRecorder{
-		grantsModel: grantsModel,
-		usageModel:  usageModel,
-		ch:          make(chan *UsageLogRecord, bufferSize),
-		done:        make(chan struct{}),
+		Model: mdl,
+		ch:    make(chan *UsageLogRecord, bufferSize),
+		done:  make(chan struct{}),
 	}
 	go r.loop()
 	return r
@@ -78,7 +78,7 @@ func (r *defaultUsageRecorder) record(ctx context.Context, entry *UsageLogRecord
 
 	// 1. 并发安全原子扣减 (需求文档 5.2)
 	if entry.GrantID > 0 && entry.TotalTokens > 0 && entry.Status != UsageStatusQuotaExceeded {
-		ok, err := r.grantsModel.IncrUsedTokens(ctx, nil, entry.GrantID, int64(entry.TotalTokens))
+		ok, err := r.Model.AiModelGrants.IncrUsedTokens(ctx, nil, entry.GrantID, int64(entry.TotalTokens))
 		if err != nil {
 			logx.Errorf("modelmanager: incr used tokens failed, grant [%d] request [%s]: %v", entry.GrantID, entry.RequestUUID, err)
 		} else if !ok {
@@ -88,8 +88,7 @@ func (r *defaultUsageRecorder) record(ctx context.Context, entry *UsageLogRecord
 	}
 
 	// 2. 写调用审计流水
-	data := &usagemodel.AiModelUsageLogs{
-		RequestUuid:       entry.RequestUUID,
+	data := &usagemodel.AiModelUsageLogs{RequestUuid: entry.RequestUUID,
 		UpstreamRequestId: entry.UpstreamRequestID,
 		UserUuid:          entry.UserUUID,
 		GrantId:           entry.GrantID,
@@ -110,7 +109,7 @@ func (r *defaultUsageRecorder) record(ctx context.Context, entry *UsageLogRecord
 	if entry.IsStream {
 		data.IsStream = 1
 	}
-	if err := r.usageModel.InsertV2(ctx, nil, data); err != nil {
+	if err := r.Model.AiModelUsageLogs.InsertV2(ctx, nil, data); err != nil {
 		logx.Errorf("modelmanager: insert usage log failed, request [%s]: %v", entry.RequestUUID, err)
 	}
 

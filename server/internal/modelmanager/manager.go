@@ -9,8 +9,8 @@ import (
 	"github.com/cloudwego/eino/components/model"
 	"github.com/zeromicro/go-zero/core/logx"
 
+	appmodel "github.com/jzero-io/jzero-admin/server/internal/model"
 	grantsmodel "github.com/jzero-io/jzero-admin/server/internal/model/ai_model_grants"
-	usagemodel "github.com/jzero-io/jzero-admin/server/internal/model/ai_model_usage_logs"
 	modelsmodel "github.com/jzero-io/jzero-admin/server/internal/model/ai_models"
 	providersmodel "github.com/jzero-io/jzero-admin/server/internal/model/ai_providers"
 	"github.com/jzero-io/jzero-admin/server/internal/utils"
@@ -22,34 +22,26 @@ var ErrNoGrant = errors.New("no valid model grant")
 // ModelManager 动态模型管理器 (需求文档 1.1):
 // GetModelForUser -> 校验授权/配额 -> 查实例缓存(按 update_time 版本戳) -> 工厂实例化 -> 计费装饰器包装
 type ModelManager struct {
-	grantsModel    grantsmodel.AiModelGrantsModel
-	modelsModel    modelsmodel.AiModelsModel
-	providersModel providersmodel.AiProvidersModel
-	usageModel     usagemodel.AiModelUsageLogsModel
-	crypto         *utils.Crypto
-	recorder       UsageRecorder
-	cache          *instanceCache
-	buildConfig    BuildModelConfig
+	// Model 数据库模型集合 (新增表操作时直接取用, 无需改构造函数)
+	Model appmodel.Model
+	// crypto 凭证加解密工具
+	crypto *utils.Crypto
+	// recorder 异步用量记录器
+	recorder UsageRecorder
+	// cache 模型实例缓存
+	cache *instanceCache
+	// buildConfig 模型工厂构建配置
+	buildConfig BuildModelConfig
 }
 
 // NewModelManager 创建模型管理器
-func NewModelManager(
-	grantsModel grantsmodel.AiModelGrantsModel,
-	modelsModel modelsmodel.AiModelsModel,
-	providersModel providersmodel.AiProvidersModel,
-	usageModel usagemodel.AiModelUsageLogsModel,
-	crypto *utils.Crypto,
-	buildConfig BuildModelConfig,
-) *ModelManager {
+func NewModelManager(mdl appmodel.Model, crypto *utils.Crypto, buildConfig BuildModelConfig) *ModelManager {
 	return &ModelManager{
-		grantsModel:    grantsModel,
-		modelsModel:    modelsModel,
-		providersModel: providersModel,
-		usageModel:     usageModel,
-		crypto:         crypto,
-		recorder:       NewUsageRecorder(grantsModel, usageModel, 1024),
-		cache:          newInstanceCache(),
-		buildConfig:    buildConfig,
+		Model:       mdl,
+		crypto:      crypto,
+		recorder:    NewUsageRecorder(mdl, 1024),
+		cache:       newInstanceCache(),
+		buildConfig: buildConfig,
 	}
 }
 
@@ -60,7 +52,7 @@ func (m *ModelManager) Close() {
 
 // GetAvailableModels 查询当前用户可用的所有模型列表、能力矩阵及剩余百万Token额度 (需求文档 4.2)
 func (m *ModelManager) GetAvailableModels(ctx context.Context, userUUID string, roleUUIDs []string) ([]*AvailableModel, error) {
-	rows, err := m.grantsModel.FindAvailableModels(ctx, nil, userUUID, roleUUIDs)
+	rows, err := m.Model.AiModelGrants.FindAvailableModels(ctx, nil, userUUID, roleUUIDs)
 	if err != nil {
 		return nil, err
 	}
@@ -79,7 +71,7 @@ func (m *ModelManager) GetAvailableModels(ctx context.Context, userUUID string, 
 // GetModelForUser 获取当前用户可用的模型实例 (已包装计费装饰器).
 // 无有效授权返回 ErrNoGrant; 配额超限返回 *QuotaExceededError
 func (m *ModelManager) GetModelForUser(ctx context.Context, userUUID string, roleUUIDs []string, modelCode string, opts *ModelOptions) (*QuotaTrackedModel, error) {
-	grant, err := m.grantsModel.FindAvailableModelByCode(ctx, nil, userUUID, roleUUIDs, modelCode)
+	grant, err := m.Model.AiModelGrants.FindAvailableModelByCode(ctx, nil, userUUID, roleUUIDs, modelCode)
 	if err != nil {
 		if errors.Is(err, grantsmodel.ErrNotFound) {
 			return nil, fmt.Errorf("model [%s]: %w", modelCode, ErrNoGrant)
@@ -120,14 +112,14 @@ func (m *ModelManager) GetModelForUser(ctx context.Context, userUUID string, rol
 // LoadModel 加载提供商 + 模型组合快照并实例化:
 // 缓存命中且版本戳一致时直接复用, 否则经 Registry 工厂重建 (需求文档 1.1 第2-4步)
 func (m *ModelManager) LoadModel(ctx context.Context, providerID, modelID uint64) (*LoadedModel, model.AgenticModel, error) {
-	provider, err := m.providersModel.FindOne(ctx, nil, providerID)
+	provider, err := m.Model.AiProviders.FindOne(ctx, nil, providerID)
 	if err != nil {
 		return nil, nil, fmt.Errorf("provider [%d] not found: %v", providerID, err)
 	}
 	if provider.Status != 1 {
 		return nil, nil, fmt.Errorf("provider [%s] is disabled", provider.Code)
 	}
-	mdl, err := m.modelsModel.FindOne(ctx, nil, modelID)
+	mdl, err := m.Model.AiModels.FindOne(ctx, nil, modelID)
 	if err != nil {
 		return nil, nil, fmt.Errorf("model [%d] not found: %v", modelID, err)
 	}

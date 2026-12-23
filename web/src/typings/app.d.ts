@@ -817,6 +817,67 @@ declare namespace App {
             inputOutput: string;
             cacheReasoning: string;
           };
+          agent: {
+            title: string;
+            notBound: string;
+            modelInvalid: string;
+            deleteWithSessions: string;
+            columns: {
+              index: string;
+              name: string;
+              description: string;
+              defaultModel: string;
+              sessionCount: string;
+              updateTime: string;
+              operate: string;
+            };
+            action: {
+              chat: string;
+              edit: string;
+              delete: string;
+            };
+            search: {
+              name: string;
+              namePlaceholder: string;
+              description: string;
+              descriptionPlaceholder: string;
+            };
+            form: {
+              createTitle: string;
+              editTitle: string;
+              name: string;
+              namePlaceholder: string;
+              description: string;
+              descriptionPlaceholder: string;
+              systemPrompt: string;
+              systemPromptPlaceholder: string;
+              icon: string;
+              iconPlaceholder: string;
+              defaultModel: string;
+              defaultModelPlaceholder: string;
+            };
+          };
+          chat: {
+            title: string;
+            agentList: string;
+            sessionList: string;
+            newSession: string;
+            noAgent: string;
+            noSession: string;
+            readOnly: string;
+            readOnlyTip: string;
+            selectModel: string;
+            selectSession: string;
+            emptyMessages: string;
+            inputPlaceholder: string;
+            send: string;
+            stop: string;
+            reasoningTitle: string;
+            thinking: string;
+            replyFailed: string;
+            retry: string;
+            modelEffectTip: string;
+          };
         };
 
         manage: {

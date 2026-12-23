@@ -9,6 +9,72 @@ var (
 	_ = time.Now()
 )
 
+type AgentCreateRequest struct {
+	Name             string `json:"name"`
+	Description      string `json:"description,optional"`
+	SystemPrompt     string `json:"systemPrompt"`
+	Icon             string `json:"icon,optional"`
+	DefaultModelCode string `json:"defaultModelCode,optional"`
+}
+
+type AgentCreateResponse struct {
+	AiAgentRecord
+}
+
+type AgentDeleteRequest struct {
+	Uuid string `path:"uuid"`
+}
+
+type AgentDeleteResponse struct {
+}
+
+type AgentDetailRequest struct {
+	Uuid string `path:"uuid"`
+}
+
+type AgentDetailResponse struct {
+	AiAgentRecord
+}
+
+type AgentListRequest struct {
+	PageRequest
+	Name        string `form:"name,optional"`
+	Description string `form:"description,optional"`
+}
+
+type AgentListResponse struct {
+	PageResponse
+	Records []AiAgentRecord `json:"records"`
+}
+
+type AgentUpdateRequest struct {
+	Uuid             string `path:"uuid"`
+	Name             string `json:"name"`
+	Description      string `json:"description,optional"`
+	SystemPrompt     string `json:"systemPrompt"`
+	Icon             string `json:"icon,optional"`
+	DefaultModelCode string `json:"defaultModelCode,optional"`
+}
+
+type AgentUpdateResponse struct {
+	AiAgentRecord
+}
+
+type AiAgentRecord struct {
+	Uuid              string `json:"uuid"`
+	Name              string `json:"name"`
+	Description       string `json:"description"`
+	SystemPrompt      string `json:"systemPrompt"`
+	Icon              string `json:"icon"`
+	DefaultModelCode  string `json:"defaultModelCode"`
+	DefaultModelName  string `json:"defaultModelName"`
+	DefaultModelValid int64  `json:"defaultModelValid"`
+	Status            int64  `json:"status"`
+	SessionCount      int64  `json:"sessionCount"`
+	CreateTime        string `json:"createTime"`
+	UpdateTime        string `json:"updateTime"`
+}
+
 type AiModelRecord struct {
 	Id                  int64    `json:"id"`
 	ProviderId          int64    `json:"providerId"`
@@ -54,6 +120,20 @@ type AiProviderRecord struct {
 	ModelCount int64 `json:"modelCount"`
 }
 
+type AiSessionRecord struct {
+	Uuid       string `json:"uuid"`
+	AgentUuid  string `json:"agentUuid"`
+	Title      string `json:"title"`
+	ModelCode  string `json:"modelCode"`
+	Status     int64  `json:"status"`
+	CreateTime string `json:"createTime"`
+	UpdateTime string `json:"updateTime"`
+}
+
+type AssistantGenText struct {
+	Text string `json:"text"`
+}
+
 type AvailableModelRecord struct {
 	ModelId                int64    `json:"modelId"`
 	ModelCode              string   `json:"modelCode"`
@@ -87,6 +167,12 @@ type AvailableModelsRequest struct {
 
 type AvailableModelsResponse struct {
 	Models []AvailableModelRecord `json:"models"`
+}
+
+type ContentBlock struct {
+	Type             string            `json:"type"`
+	UserInputText    *UserInputText    `json:"userInputText,omitempty"`
+	AssistantGenText *AssistantGenText `json:"assistantGenText,omitempty"`
 }
 
 type GrantCreateRequest struct {
@@ -162,6 +248,14 @@ type GrantUpdateRequest struct {
 
 type GrantUpdateResponse struct {
 	GrantRecord
+}
+
+type MessageRecord struct {
+	Id         int64          `json:"id"`
+	Role       string         `json:"role"`
+	Content    []ContentBlock `json:"content"`
+	ModelCode  string         `json:"modelCode"`
+	CreateTime string         `json:"createTime"`
 }
 
 type ModelCreateRequest struct {
@@ -330,6 +424,60 @@ type ProviderUpdateStatusResponse struct {
 	Status int64 `json:"status"`
 }
 
+type SessionChatRequest struct {
+	Uuid      string `path:"uuid"`
+	Message   string `json:"message"`
+	ModelCode string `json:"modelCode,optional"`
+}
+
+type SessionChatResponse struct {
+}
+
+type SessionCreateRequest struct {
+	AgentUuid string `path:"agentUuid"`
+	ModelCode string `json:"modelCode,optional"`
+}
+
+type SessionCreateResponse struct {
+	AiSessionRecord
+}
+
+type SessionDeleteRequest struct {
+	Uuid string `path:"uuid"`
+}
+
+type SessionDeleteResponse struct {
+}
+
+type SessionListRequest struct {
+	AgentUuid string `path:"agentUuid"`
+	PageRequest
+	Title string `form:"title,optional"`
+}
+
+type SessionListResponse struct {
+	PageResponse
+	Records []AiSessionRecord `json:"records"`
+}
+
+type SessionMessagesRequest struct {
+	Uuid string `path:"uuid"`
+}
+
+type SessionMessagesResponse struct {
+	Records []MessageRecord `json:"records"`
+}
+
+type SessionRenameRequest struct {
+	Uuid  string `path:"uuid"`
+	Title string `json:"title"`
+}
+
+type SessionRenameResponse struct {
+	Uuid  string `json:"uuid"`
+	Title string `json:"title"`
+}
+
 type UsageLogRecord struct {
 	RequestUuid       string `json:"requestUuid"`
 	UpstreamRequestId string `json:"upstreamRequestId"`
@@ -372,4 +520,8 @@ type UsageStats struct {
 	CachedMillionTokens     float64 `json:"cachedMillionTokens"`
 	ReasoningMillionTokens  float64 `json:"reasoningMillionTokens"`
 	TotalMillionTokens      float64 `json:"totalMillionTokens"`
+}
+
+type UserInputText struct {
+	Text string `json:"text"`
 }

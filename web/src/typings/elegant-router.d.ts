@@ -34,7 +34,9 @@ declare module "@elegant-router/types" {
     "500": "/500";
     "about": "/about";
     "ai": "/ai";
+    "ai_agent": "/ai/agent";
     "ai_available": "/ai/available";
+    "ai_chat": "/ai/chat";
     "ai_grant": "/ai/grant";
     "ai_model": "/ai/model";
     "ai_provider": "/ai/provider";
@@ -125,7 +127,9 @@ declare module "@elegant-router/types" {
     | "iframe-page"
     | "login"
     | "about"
+    | "ai_agent"
     | "ai_available"
+    | "ai_chat"
     | "ai_grant"
     | "ai_model"
     | "ai_provider"

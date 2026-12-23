@@ -372,6 +372,206 @@ type UsageLogsResponse {
 	Records []UsageLogRecord `json:"records"`
 }
 
+// ========== 智能体 (Agent) 管理 ==========
+// AiAgentRecord 智能体信息 (defaultModelCode 空串表示未绑定; defaultModelValid 0 表示默认模型已失效)
+type AiAgentRecord {
+	Uuid              string `json:"uuid"`
+	Name              string `json:"name"`
+	Description       string `json:"description"`
+	SystemPrompt      string `json:"systemPrompt"`
+	Icon              string `json:"icon"`
+	DefaultModelCode  string `json:"defaultModelCode"`
+	DefaultModelName  string `json:"defaultModelName"`
+	DefaultModelValid int64  `json:"defaultModelValid"`
+	Status            int64  `json:"status"`
+	SessionCount      int64  `json:"sessionCount"`
+	CreateTime        string `json:"createTime"`
+	UpdateTime        string `json:"updateTime"`
+}
+
+type AgentCreateRequest {
+	Name             string `json:"name"`
+	Description      string `json:"description,optional"`
+	SystemPrompt     string `json:"systemPrompt"`
+	Icon             string `json:"icon,optional"`
+	DefaultModelCode string `json:"defaultModelCode,optional"`
+}
+
+type AgentCreateResponse {
+	AiAgentRecord
+}
+
+type AgentUpdateRequest {
+	Uuid             string `path:"uuid"`
+	Name             string `json:"name"`
+	Description      string `json:"description,optional"`
+	SystemPrompt     string `json:"systemPrompt"`
+	Icon             string `json:"icon,optional"`
+	DefaultModelCode string `json:"defaultModelCode,optional"`
+}
+
+type AgentUpdateResponse {
+	AiAgentRecord
+}
+
+type AgentListRequest {
+	PageRequest
+	Name        string `form:"name,optional"`
+	Description string `form:"description,optional"`
+}
+
+type AgentListResponse {
+	PageResponse
+	Records []AiAgentRecord `json:"records"`
+}
+
+type AgentDetailRequest {
+	Uuid string `path:"uuid"`
+}
+
+type AgentDetailResponse {
+	AiAgentRecord
+}
+
+type AgentDeleteRequest {
+	Uuid string `path:"uuid"`
+}
+
+type AgentDeleteResponse {}
+
+// ========== 会话 (Session) 管理 ==========
+// AiSessionRecord 会话信息 (title 默认「新会话」, 首条消息后自动生成; status 2 表示只读, agent 已删除)
+type AiSessionRecord {
+	Uuid       string `json:"uuid"`
+	AgentUuid  string `json:"agentUuid"`
+	Title      string `json:"title"`
+	ModelCode  string `json:"modelCode"`
+	Status     int64  `json:"status"`
+	CreateTime string `json:"createTime"`
+	UpdateTime string `json:"updateTime"`
+}
+
+type SessionCreateRequest {
+	AgentUuid string `path:"agentUuid"`
+	ModelCode string `json:"modelCode,optional"`
+}
+
+type SessionCreateResponse {
+	AiSessionRecord
+}
+
+type SessionListRequest {
+	AgentUuid string `path:"agentUuid"`
+	PageRequest
+	Title string `form:"title,optional"`
+}
+
+type SessionListResponse {
+	PageResponse
+	Records []AiSessionRecord `json:"records"`
+}
+
+type SessionRenameRequest {
+	Uuid  string `path:"uuid"`
+	Title string `json:"title"`
+}
+
+type SessionRenameResponse {
+	Uuid  string `json:"uuid"`
+	Title string `json:"title"`
+}
+
+type SessionDeleteRequest {
+	Uuid string `path:"uuid"`
+}
+
+type SessionDeleteResponse {}
+
+// ========== 智能体对话 ==========
+// SessionChatRequest 对话请求 (响应为 SSE 流: delta/done/error 事件, 见 docs/需求文档/智能体管理/2.接口定义.md 附录 B)
+type SessionChatRequest {
+	Uuid      string `path:"uuid"`
+	Message   string `json:"message"`
+	ModelCode string `json:"modelCode,optional"`
+}
+
+// SessionChatResponse SSE 流式响应 (handler 直接写出 text/event-stream, 不走 JSON 包装)
+type SessionChatResponse {}
+
+// ========== 消息 ==========
+// MessageRecord 消息记录 (content 为 content_blocks 结构, 见附录 A)
+type MessageRecord {
+	Id         int64          `json:"id"`
+	Role       string         `json:"role"`
+	Content    []ContentBlock `json:"content"`
+	ModelCode  string         `json:"modelCode"`
+	CreateTime string         `json:"createTime"`
+}
+
+// ContentBlock 消息内容块 (user: user_input_text; assistant: assistant_gen_text)
+type ContentBlock {
+	Type             string            `json:"type"`
+	UserInputText    *UserInputText    `json:"userInputText,omitempty"`
+	AssistantGenText *AssistantGenText `json:"assistantGenText,omitempty"`
+}
+
+type UserInputText {
+	Text string `json:"text"`
+}
+
+type AssistantGenText {
+	Text string `json:"text"`
+}
+
+type SessionMessagesRequest {
+	Uuid string `path:"uuid"`
+}
+
+type SessionMessagesResponse {
+	Records []MessageRecord `json:"records"`
+}
+
+@server (
+	prefix:          /api/v1
+	group:           v1/ai
+	compact_handler: true
+	jwt:             Jwt
+)
+service server {
+	@handler CreateAgent
+	post /ai/agents (AgentCreateRequest) returns (AgentCreateResponse)
+
+	@handler UpdateAgent
+	put /ai/agents/:uuid (AgentUpdateRequest) returns (AgentUpdateResponse)
+
+	@handler ListAgents
+	get /ai/agents (AgentListRequest) returns (AgentListResponse)
+
+	@handler GetAgentDetail
+	get /ai/agents/:uuid (AgentDetailRequest) returns (AgentDetailResponse)
+
+	@handler DeleteAgent
+	delete /ai/agents/:uuid (AgentDeleteRequest) returns (AgentDeleteResponse)
+
+	@handler CreateSession
+	post /ai/agents/:agentUuid/sessions (SessionCreateRequest) returns (SessionCreateResponse)
+
+	@handler ListSessions
+	get /ai/agents/:agentUuid/sessions (SessionListRequest) returns (SessionListResponse)
+
+	@handler RenameSession
+	put /ai/sessions/:uuid/title (SessionRenameRequest) returns (SessionRenameResponse)
+
+	@handler DeleteSession
+	delete /ai/sessions/:uuid (SessionDeleteRequest) returns (SessionDeleteResponse)
+
+	@handler GetSessionMessages
+	get /ai/sessions/:uuid/messages (SessionMessagesRequest) returns (SessionMessagesResponse)
+
+	@handler ChatSession
+	post /ai/sessions/:uuid/chat (SessionChatRequest) returns (SessionChatResponse)
+}
+
 @server (
 	prefix:          /api/v1
 	group:           v1/ai

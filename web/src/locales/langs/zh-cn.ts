@@ -178,6 +178,8 @@ const local: App.I18n.Schema = {
     ai_grant: '权限配额管理',
     ai_available: '可用模型',
     ai_usage: '调用记录',
+    ai_agent: '智能体管理',
+    ai_chat: '智能体对话',
     exception: '异常页',
     exception_403: '403',
     exception_404: '404',
@@ -602,6 +604,67 @@ const local: App.I18n.Schema = {
         total: '总计：{total}',
         inputOutput: '输入 {input} / 输出 {output}',
         cacheReasoning: '缓存 {cached} / 推理 {reasoning}'
+      },
+      agent: {
+        title: '智能体管理',
+        notBound: '未绑定模型',
+        modelInvalid: '已失效',
+        deleteWithSessions: '删除后历史会话将转为只读',
+        columns: {
+          index: '序号',
+          name: '名称',
+          description: '描述',
+          defaultModel: '默认模型',
+          sessionCount: '会话数',
+          updateTime: '更新时间',
+          operate: '操作'
+        },
+        action: {
+          chat: '对话',
+          edit: '编辑',
+          delete: '删除'
+        },
+        search: {
+          name: '名称',
+          namePlaceholder: '请输入名称',
+          description: '描述',
+          descriptionPlaceholder: '请输入描述'
+        },
+        form: {
+          createTitle: '新增智能体',
+          editTitle: '编辑智能体',
+          name: '名称',
+          namePlaceholder: '请输入智能体名称',
+          description: '描述',
+          descriptionPlaceholder: '请输入智能体描述',
+          systemPrompt: '系统提示词',
+          systemPromptPlaceholder: '请输入系统提示词（ReAct 智能体本期仅支持自定义此项）',
+          icon: '图标',
+          iconPlaceholder: '图标地址（可选）',
+          defaultModel: '默认模型',
+          defaultModelPlaceholder: '请选择默认模型（可选）'
+        }
+      },
+      chat: {
+        title: '智能体对话',
+        agentList: '我的智能体',
+        sessionList: '会话列表',
+        newSession: '新建会话',
+        noAgent: '暂无智能体，请先在智能体管理页创建',
+        noSession: '暂无会话',
+        readOnly: '只读',
+        readOnlyTip: '智能体已删除，会话只读',
+        selectModel: '选择模型',
+        selectSession: '请选择会话',
+        emptyMessages: '发送消息开始对话',
+        inputPlaceholder: '输入消息，Enter 发送',
+        send: '发送',
+        stop: '停止',
+        reasoningTitle: '思考过程',
+        thinking: '思考中…',
+        replyFailed: '回复失败',
+        retry: '重试',
+        modelEffectTip: '切换模型对下一条消息生效'
       }
     },
 

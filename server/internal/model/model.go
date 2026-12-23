@@ -7,6 +7,9 @@ import (
 	"github.com/jzero-io/jzero/core/stores/modelx"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
 
+	"github.com/jzero-io/jzero-admin/server/internal/model/ai_agent_messages"
+	"github.com/jzero-io/jzero-admin/server/internal/model/ai_agent_sessions"
+	"github.com/jzero-io/jzero-admin/server/internal/model/ai_agents"
 	"github.com/jzero-io/jzero-admin/server/internal/model/ai_model_grants"
 	"github.com/jzero-io/jzero-admin/server/internal/model/ai_model_usage_logs"
 	"github.com/jzero-io/jzero-admin/server/internal/model/ai_models"
@@ -20,6 +23,9 @@ import (
 )
 
 type Model struct {
+	AiAgentMessages  ai_agent_messages.AiAgentMessagesModel
+	AiAgentSessions  ai_agent_sessions.AiAgentSessionsModel
+	AiAgents         ai_agents.AiAgentsModel
 	AiModelGrants    ai_model_grants.AiModelGrantsModel
 	AiModelUsageLogs ai_model_usage_logs.AiModelUsageLogsModel
 	AiModels         ai_models.AiModelsModel
@@ -34,6 +40,9 @@ type Model struct {
 
 func NewModel(conn sqlx.SqlConn, op ...opts.Opt[modelx.ModelOpts]) Model {
 	return Model{
+		AiAgentMessages:  ai_agent_messages.NewAiAgentMessagesModel(conn, op...),
+		AiAgentSessions:  ai_agent_sessions.NewAiAgentSessionsModel(conn, op...),
+		AiAgents:         ai_agents.NewAiAgentsModel(conn, op...),
 		AiModelGrants:    ai_model_grants.NewAiModelGrantsModel(conn, op...),
 		AiModelUsageLogs: ai_model_usage_logs.NewAiModelUsageLogsModel(conn, op...),
 		AiModels:         ai_models.NewAiModelsModel(conn, op...),

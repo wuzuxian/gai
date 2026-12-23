@@ -178,6 +178,8 @@ const local: App.I18n.Schema = {
     ai_grant: 'Grant Manage',
     ai_available: 'Available Models',
     ai_usage: 'Usage Logs',
+    ai_agent: 'Agent Manage',
+    ai_chat: 'Agent Chat',
     exception: 'Exception',
     exception_403: '403',
     exception_404: '404',
@@ -602,6 +604,67 @@ const local: App.I18n.Schema = {
         total: 'Total: {total}',
         inputOutput: 'Input {input} / Output {output}',
         cacheReasoning: 'Cached {cached} / Reasoning {reasoning}'
+      },
+      agent: {
+        title: 'Agent Manage',
+        notBound: 'No Model Bound',
+        modelInvalid: 'Invalid',
+        deleteWithSessions: 'Historical sessions will become read-only after deletion',
+        columns: {
+          index: '#',
+          name: 'Name',
+          description: 'Description',
+          defaultModel: 'Default Model',
+          sessionCount: 'Sessions',
+          updateTime: 'Updated At',
+          operate: 'Actions'
+        },
+        action: {
+          chat: 'Chat',
+          edit: 'Edit',
+          delete: 'Delete'
+        },
+        search: {
+          name: 'Name',
+          namePlaceholder: 'Enter name',
+          description: 'Description',
+          descriptionPlaceholder: 'Enter description'
+        },
+        form: {
+          createTitle: 'Create Agent',
+          editTitle: 'Edit Agent',
+          name: 'Name',
+          namePlaceholder: 'Enter agent name',
+          description: 'Description',
+          descriptionPlaceholder: 'Enter agent description',
+          systemPrompt: 'System Prompt',
+          systemPromptPlaceholder: 'Enter system prompt (the only customizable item in this phase)',
+          icon: 'Icon',
+          iconPlaceholder: 'Icon URL (optional)',
+          defaultModel: 'Default Model',
+          defaultModelPlaceholder: 'Select default model (optional)'
+        }
+      },
+      chat: {
+        title: 'Agent Chat',
+        agentList: 'My Agents',
+        sessionList: 'Sessions',
+        newSession: 'New Session',
+        noAgent: 'No agent yet, create one in Agent Manage page',
+        noSession: 'No session',
+        readOnly: 'Read-only',
+        readOnlyTip: 'Agent deleted, session is read-only',
+        selectModel: 'Select model',
+        selectSession: 'Select a session',
+        emptyMessages: 'Send a message to start chatting',
+        inputPlaceholder: 'Type a message, Enter to send',
+        send: 'Send',
+        stop: 'Stop',
+        reasoningTitle: 'Reasoning',
+        thinking: 'Thinking…',
+        replyFailed: 'Reply failed',
+        retry: 'Retry',
+        modelEffectTip: 'Model switch takes effect on the next message'
       }
     },
 

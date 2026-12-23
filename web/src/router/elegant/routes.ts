@@ -62,6 +62,15 @@ export const generatedRoutes: GeneratedRoute[] = [
     },
     children: [
       {
+        name: 'ai_agent',
+        path: '/ai/agent',
+        component: 'view.ai_agent',
+        meta: {
+          title: 'ai_agent',
+          i18nKey: 'route.ai_agent'
+        }
+      },
+      {
         name: 'ai_available',
         path: '/ai/available',
         component: 'view.ai_available',
@@ -70,6 +79,15 @@ export const generatedRoutes: GeneratedRoute[] = [
           i18nKey: 'route.ai_available',
           icon: 'mdi:format-list-checks',
           order: 4
+        }
+      },
+      {
+        name: 'ai_chat',
+        path: '/ai/chat',
+        component: 'view.ai_chat',
+        meta: {
+          title: 'ai_chat',
+          i18nKey: 'route.ai_chat'
         }
       },
       {

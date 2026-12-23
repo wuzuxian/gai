@@ -8,6 +8,7 @@ import (
 	"github.com/jzero-io/jzero/core/stores/modelx"
 	"github.com/zeromicro/go-zero/core/logx"
 
+	"github.com/jzero-io/jzero-admin/server/internal/agentmanager"
 	"github.com/jzero-io/jzero-admin/server/internal/config"
 	"github.com/jzero-io/jzero-admin/server/internal/model"
 	"github.com/jzero-io/jzero-admin/server/internal/modelmanager"
@@ -24,6 +25,8 @@ type ServiceContext struct {
 	Permission *utils.Permission
 	// ModelManager 动态模型管理器 (依赖数据库模型与配置, 需要注入)
 	ModelManager *modelmanager.ModelManager
+	// AgentManager 用户智能体组合管理器 (依赖 ModelManager, 需要注入)
+	AgentManager *agentmanager.AgentManager
 	Middleware
 }
 
@@ -44,16 +47,15 @@ func NewServiceContext(cc configcenter.ConfigCenter[config.Config], route2code f
 	svcCtx.Crypto = crypto
 
 	svcCtx.ModelManager = modelmanager.NewModelManager(
-		svcCtx.Model.AiModelGrants,
-		svcCtx.Model.AiModels,
-		svcCtx.Model.AiProviders,
-		svcCtx.Model.AiModelUsageLogs,
+		svcCtx.Model,
 		svcCtx.Crypto,
 		modelmanager.BuildModelConfig{
 			DefaultTimeoutSec: mmConfig.DefaultTimeoutSec,
 			DefaultMaxTokens:  mmConfig.DefaultMaxTokens,
 		},
 	)
+
+	svcCtx.AgentManager = agentmanager.NewAgentManager(svcCtx.Model, svcCtx.ModelManager)
 
 	svcCtx.Middleware = NewMiddleware(svcCtx)
 	return svcCtx

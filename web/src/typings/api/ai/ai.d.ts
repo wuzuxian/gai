@@ -316,5 +316,92 @@ declare namespace Api {
       startTime?: string | null;
       endTime?: string | null;
     };
+
+    // ========== 智能体 (Agent) 管理 ==========
+    type AiAgentRecord = {
+      uuid: string;
+      name: string;
+      description: string;
+      systemPrompt: string;
+      icon: string;
+      defaultModelCode: string;
+      defaultModelName: string;
+      /** 1-默认模型有效，0-已失效（被删除/禁用） */
+      defaultModelValid: number;
+      status: number;
+      sessionCount: number;
+      createTime: string;
+      updateTime: string;
+    };
+
+    type AiAgentList = Common.PaginatingQueryRecord<AiAgentRecord>;
+
+    type AiAgentSearchParams = CommonType.RecordNullable<
+      Pick<AiAgentRecord, 'name' | 'description'> & Common.CommonSearchParams
+    >;
+
+    type AiAgentCreateRequest = {
+      name: string;
+      description?: string;
+      systemPrompt: string;
+      icon?: string;
+      defaultModelCode?: string;
+    };
+
+    type AiAgentUpdateRequest = AiAgentCreateRequest & {
+      uuid: string;
+    };
+
+    // ========== 会话 (Session) 管理 ==========
+    type AiSessionRecord = {
+      uuid: string;
+      agentUuid: string;
+      title: string;
+      modelCode: string;
+      /** 1-正常，2-只读（agent 已删除） */
+      status: number;
+      createTime: string;
+      updateTime: string;
+    };
+
+    type AiSessionList = Common.PaginatingQueryRecord<AiSessionRecord>;
+
+    type AiSessionCreateRequest = {
+      agentUuid: string;
+      modelCode?: string;
+    };
+
+    // ========== 消息 ==========
+    type UserInputText = {
+      text: string;
+    };
+
+    type AssistantGenText = {
+      text: string;
+    };
+
+    type AiContentBlock = {
+      type: 'user_input_text' | 'assistant_gen_text';
+      userInputText?: UserInputText;
+      assistantGenText?: AssistantGenText;
+    };
+
+    type AiMessageRecord = {
+      id: number;
+      role: 'user' | 'assistant';
+      content: AiContentBlock[];
+      modelCode: string;
+      createTime: string;
+    };
+
+    // ========== SSE 事件 ==========
+    type ChatEvent = {
+      type: 'delta' | 'reasoning' | 'done' | 'error';
+      content?: string;
+      /** 思维链增量 (reasoning 事件) */
+      reasoning?: string;
+      messageId?: number;
+      message?: string;
+    };
   }
 }

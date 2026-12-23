@@ -40,6 +40,68 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			[]rest.Route{
 				{
 					Method:  http.MethodPost,
+					Path:    "/ai/agents",
+					Handler: v1ai.CreateAgent(serverCtx),
+				},
+				{
+					Method:  http.MethodGet,
+					Path:    "/ai/agents",
+					Handler: v1ai.ListAgents(serverCtx),
+				},
+				{
+					Method:  http.MethodPost,
+					Path:    "/ai/agents/:agentUuid/sessions",
+					Handler: v1ai.CreateSession(serverCtx),
+				},
+				{
+					Method:  http.MethodGet,
+					Path:    "/ai/agents/:agentUuid/sessions",
+					Handler: v1ai.ListSessions(serverCtx),
+				},
+				{
+					Method:  http.MethodPut,
+					Path:    "/ai/agents/:uuid",
+					Handler: v1ai.UpdateAgent(serverCtx),
+				},
+				{
+					Method:  http.MethodGet,
+					Path:    "/ai/agents/:uuid",
+					Handler: v1ai.GetAgentDetail(serverCtx),
+				},
+				{
+					Method:  http.MethodDelete,
+					Path:    "/ai/agents/:uuid",
+					Handler: v1ai.DeleteAgent(serverCtx),
+				},
+				{
+					Method:  http.MethodDelete,
+					Path:    "/ai/sessions/:uuid",
+					Handler: v1ai.DeleteSession(serverCtx),
+				},
+				{
+					Method:  http.MethodPost,
+					Path:    "/ai/sessions/:uuid/chat",
+					Handler: v1ai.ChatSession(serverCtx),
+				},
+				{
+					Method:  http.MethodGet,
+					Path:    "/ai/sessions/:uuid/messages",
+					Handler: v1ai.GetSessionMessages(serverCtx),
+				},
+				{
+					Method:  http.MethodPut,
+					Path:    "/ai/sessions/:uuid/title",
+					Handler: v1ai.RenameSession(serverCtx),
+				},
+			},
+			rest.WithJwt(serverCtx.MustGetConfig().Jwt.AccessSecret),
+			rest.WithPrefix("/api/v1"),
+		)
+
+		server.AddRoutes(
+			[]rest.Route{
+				{
+					Method:  http.MethodPost,
 					Path:    "/admin/ai/grants",
 					Handler: v1ai.CreateGrant(serverCtx),
 				},
