@@ -6,15 +6,24 @@ import (
 	"github.com/jzero-io/jzero-admin/core-engine/svc"
 	"github.com/jzero-io/jzero/core/configcenter"
 	"github.com/jzero-io/jzero/core/stores/modelx"
+	"github.com/zeromicro/go-zero/core/logx"
 
 	"github.com/jzero-io/jzero-admin/server/internal/config"
 	"github.com/jzero-io/jzero-admin/server/internal/model"
+	"github.com/jzero-io/jzero-admin/server/internal/modelmanager"
+	"github.com/jzero-io/jzero-admin/server/internal/utils"
 )
 
 type ServiceContext struct {
 	*svc.ServiceContext
 	ConfigCenter configcenter.ConfigCenter[config.Config]
 	Model        model.Model
+	// Crypto 凭证加解密工具 (依赖配置 AESKey, 需要注入)
+	Crypto *utils.Crypto
+	// Permission 用户权限工具 (依赖数据库模型, 需要注入)
+	Permission *utils.Permission
+	// ModelManager 动态模型管理器 (依赖数据库模型与配置, 需要注入)
+	ModelManager *modelmanager.ModelManager
 	Middleware
 }
 
@@ -26,6 +35,26 @@ func NewServiceContext(cc configcenter.ConfigCenter[config.Config], route2code f
 
 	svcCtx.ServiceContext = svc.NewServiceContext(svcCtx.ConfigCenter.MustGetConfig().Config, route2code)
 	svcCtx.Model = model.NewModel(svcCtx.SqlxConn, modelx.WithCachedConn(modelx.NewConnWithCache(svcCtx.SqlxConn, svcCtx.Cache)))
+
+	svcCtx.Permission = utils.NewPermission(svcCtx.Model.ManageRole, utils.DefaultAdminRoleCodes)
+
+	mmConfig := svcCtx.ConfigCenter.MustGetConfig().ModelManager
+	crypto, err := utils.NewCrypto(mmConfig.AESKey)
+	logx.Must(err)
+	svcCtx.Crypto = crypto
+
+	svcCtx.ModelManager = modelmanager.NewModelManager(
+		svcCtx.Model.AiModelGrants,
+		svcCtx.Model.AiModels,
+		svcCtx.Model.AiProviders,
+		svcCtx.Model.AiModelUsageLogs,
+		svcCtx.Crypto,
+		modelmanager.BuildModelConfig{
+			DefaultTimeoutSec: mmConfig.DefaultTimeoutSec,
+			DefaultMaxTokens:  mmConfig.DefaultMaxTokens,
+		},
+	)
+
 	svcCtx.Middleware = NewMiddleware(svcCtx)
 	return svcCtx
 }

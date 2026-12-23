@@ -1,0 +1,21 @@
+CREATE TABLE `ai_model_grants` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT '授权记录ID',
+  `uuid` varchar(36) NOT NULL COMMENT '授权记录UUID',
+  `subject_type` varchar(16) NOT NULL COMMENT '主体类型: role-角色, user-个人',
+  `subject_uuid` varchar(36) NOT NULL COMMENT '对应 manage_role.uuid 或 manage_user.uuid',
+  `target_type` varchar(16) NOT NULL COMMENT '客体类型: provider-整个模型组, model-单个模型',
+  `target_id` bigint unsigned NOT NULL COMMENT '对应 ai_providers.id 或 ai_models.id',
+  `quota_tokens` bigint NOT NULL DEFAULT -1 COMMENT '总配额Token数 (-1表示不限制, 0表示禁止使用; 前端按百万Token输入，入库乘以1,000,000存精确值)',
+  `used_tokens` bigint NOT NULL DEFAULT 0 COMMENT '已消耗Token总数',
+  `reset_policy` varchar(16) NOT NULL DEFAULT 'never' COMMENT '重置策略: never-永久总额度, monthly-每月重置, daily-每日重置',
+  `last_reset_time` timestamp NULL DEFAULT NULL COMMENT '上次额度重置时间',
+  `expire_time` timestamp NULL DEFAULT NULL COMMENT '授权过期时间 (NULL表示永久有效)',
+  `status` varchar(1) NOT NULL DEFAULT '1' COMMENT '状态: 1-启用, 0-禁用',
+  `created_by` varchar(36) NOT NULL COMMENT '配置人(管理员) manage_user.uuid',
+  `create_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `update_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_grant_uuid` (`uuid`),
+  UNIQUE KEY `uk_subject_target` (`subject_type`, `subject_uuid`, `target_type`, `target_id`),
+  KEY `idx_target` (`target_type`, `target_id`, `status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='AI模型授权与Token配额表';

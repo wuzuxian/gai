@@ -23,3 +23,10 @@ sqlx:
 redis:
     miniRedis: ${REDIS_MINI_REDIS:-true}
     host: "${REDIS_HOST:-127.0.0.1:6379}"
+
+modelManager:
+    # 敏感凭证入库加密密钥 (生产环境务必通过环境变量覆盖)
+    aesKey: "${MODEL_MANAGER_AES_KEY:-gai-default-model-manager-aes-key}"
+    defaultTimeoutSec: 60
+    defaultMaxTokens: 4096
+    usageBufferSize: 1024

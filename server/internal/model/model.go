@@ -7,6 +7,10 @@ import (
 	"github.com/jzero-io/jzero/core/stores/modelx"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
 
+	"github.com/jzero-io/jzero-admin/server/internal/model/ai_model_grants"
+	"github.com/jzero-io/jzero-admin/server/internal/model/ai_model_usage_logs"
+	"github.com/jzero-io/jzero-admin/server/internal/model/ai_models"
+	"github.com/jzero-io/jzero-admin/server/internal/model/ai_providers"
 	"github.com/jzero-io/jzero-admin/server/internal/model/manage_email"
 	"github.com/jzero-io/jzero-admin/server/internal/model/manage_menu"
 	"github.com/jzero-io/jzero-admin/server/internal/model/manage_role"
@@ -16,21 +20,29 @@ import (
 )
 
 type Model struct {
-	ManageEmail    manage_email.ManageEmailModel
-	ManageMenu     manage_menu.ManageMenuModel
-	ManageRole     manage_role.ManageRoleModel
-	ManageRoleMenu manage_role_menu.ManageRoleMenuModel
-	ManageUser     manage_user.ManageUserModel
-	ManageUserRole manage_user_role.ManageUserRoleModel
+	AiModelGrants    ai_model_grants.AiModelGrantsModel
+	AiModelUsageLogs ai_model_usage_logs.AiModelUsageLogsModel
+	AiModels         ai_models.AiModelsModel
+	AiProviders      ai_providers.AiProvidersModel
+	ManageEmail      manage_email.ManageEmailModel
+	ManageMenu       manage_menu.ManageMenuModel
+	ManageRole       manage_role.ManageRoleModel
+	ManageRoleMenu   manage_role_menu.ManageRoleMenuModel
+	ManageUser       manage_user.ManageUserModel
+	ManageUserRole   manage_user_role.ManageUserRoleModel
 }
 
 func NewModel(conn sqlx.SqlConn, op ...opts.Opt[modelx.ModelOpts]) Model {
 	return Model{
-		ManageEmail:    manage_email.NewManageEmailModel(conn, op...),
-		ManageMenu:     manage_menu.NewManageMenuModel(conn, op...),
-		ManageRole:     manage_role.NewManageRoleModel(conn, op...),
-		ManageRoleMenu: manage_role_menu.NewManageRoleMenuModel(conn, op...),
-		ManageUser:     manage_user.NewManageUserModel(conn, op...),
-		ManageUserRole: manage_user_role.NewManageUserRoleModel(conn, op...),
+		AiModelGrants:    ai_model_grants.NewAiModelGrantsModel(conn, op...),
+		AiModelUsageLogs: ai_model_usage_logs.NewAiModelUsageLogsModel(conn, op...),
+		AiModels:         ai_models.NewAiModelsModel(conn, op...),
+		AiProviders:      ai_providers.NewAiProvidersModel(conn, op...),
+		ManageEmail:      manage_email.NewManageEmailModel(conn, op...),
+		ManageMenu:       manage_menu.NewManageMenuModel(conn, op...),
+		ManageRole:       manage_role.NewManageRoleModel(conn, op...),
+		ManageRoleMenu:   manage_role_menu.NewManageRoleMenuModel(conn, op...),
+		ManageUser:       manage_user.NewManageUserModel(conn, op...),
+		ManageUserRole:   manage_user_role.NewManageUserRoleModel(conn, op...),
 	}
 }

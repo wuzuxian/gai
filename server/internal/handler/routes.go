@@ -8,6 +8,7 @@ import (
 	"github.com/zeromicro/go-zero/rest"
 
 	swagger "github.com/jzero-io/jzero-admin/server/internal/handler/swagger"
+	v1ai "github.com/jzero-io/jzero-admin/server/internal/handler/v1/ai"
 	v1auth "github.com/jzero-io/jzero-admin/server/internal/handler/v1/auth"
 	v1managemenu "github.com/jzero-io/jzero-admin/server/internal/handler/v1/manage/menu"
 	v1managerole "github.com/jzero-io/jzero-admin/server/internal/handler/v1/manage/role"
@@ -32,6 +33,99 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 					Handler: swagger.Swagger(serverCtx),
 				},
 			},
+		)
+	}
+	{
+		server.AddRoutes(
+			[]rest.Route{
+				{
+					Method:  http.MethodPost,
+					Path:    "/admin/ai/grants",
+					Handler: v1ai.CreateGrant(serverCtx),
+				},
+				{
+					Method:  http.MethodGet,
+					Path:    "/admin/ai/grants",
+					Handler: v1ai.ListGrants(serverCtx),
+				},
+				{
+					Method:  http.MethodPut,
+					Path:    "/admin/ai/grants/:uuid",
+					Handler: v1ai.UpdateGrant(serverCtx),
+				},
+				{
+					Method:  http.MethodDelete,
+					Path:    "/admin/ai/grants/:uuid",
+					Handler: v1ai.DeleteGrant(serverCtx),
+				},
+				{
+					Method:  http.MethodPost,
+					Path:    "/admin/ai/grants/:uuid/reset",
+					Handler: v1ai.ResetGrant(serverCtx),
+				},
+				{
+					Method:  http.MethodPost,
+					Path:    "/admin/ai/models",
+					Handler: v1ai.CreateModel(serverCtx),
+				},
+				{
+					Method:  http.MethodGet,
+					Path:    "/admin/ai/models",
+					Handler: v1ai.ListModels(serverCtx),
+				},
+				{
+					Method:  http.MethodPut,
+					Path:    "/admin/ai/models/:id",
+					Handler: v1ai.UpdateModel(serverCtx),
+				},
+				{
+					Method:  http.MethodDelete,
+					Path:    "/admin/ai/models/:id",
+					Handler: v1ai.DeleteModel(serverCtx),
+				},
+				{
+					Method:  http.MethodPost,
+					Path:    "/admin/ai/models/:id/test",
+					Handler: v1ai.TestModel(serverCtx),
+				},
+				{
+					Method:  http.MethodPost,
+					Path:    "/admin/ai/providers",
+					Handler: v1ai.CreateProvider(serverCtx),
+				},
+				{
+					Method:  http.MethodGet,
+					Path:    "/admin/ai/providers",
+					Handler: v1ai.ListProviders(serverCtx),
+				},
+				{
+					Method:  http.MethodPut,
+					Path:    "/admin/ai/providers/:id",
+					Handler: v1ai.UpdateProvider(serverCtx),
+				},
+				{
+					Method:  http.MethodDelete,
+					Path:    "/admin/ai/providers/:id",
+					Handler: v1ai.DeleteProvider(serverCtx),
+				},
+				{
+					Method:  http.MethodPatch,
+					Path:    "/admin/ai/providers/:id/status",
+					Handler: v1ai.UpdateProviderStatus(serverCtx),
+				},
+				{
+					Method:  http.MethodGet,
+					Path:    "/ai/available-models",
+					Handler: v1ai.ListAvailableModels(serverCtx),
+				},
+				{
+					Method:  http.MethodGet,
+					Path:    "/ai/usage-logs",
+					Handler: v1ai.ListUsageLogs(serverCtx),
+				},
+			},
+			rest.WithJwt(serverCtx.MustGetConfig().Jwt.AccessSecret),
+			rest.WithPrefix("/api/v1"),
 		)
 	}
 	{

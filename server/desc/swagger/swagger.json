@@ -5,6 +5,1996 @@
   ],
   "info": {},
   "paths": {
+    "/api/v1/admin/ai/grants": {
+      "get": {
+        "description": "接口权限编码:v1:ai:listGrants",
+        "operationId": "v1/AiListGrants",
+        "parameters": [
+          {
+            "allowEmptyValue": true,
+            "default": 1,
+            "in": "query",
+            "name": "current",
+            "type": "integer"
+          },
+          {
+            "allowEmptyValue": true,
+            "default": 10,
+            "in": "query",
+            "name": "size",
+            "type": "integer"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "subjectType",
+            "type": "string"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "subjectUuid",
+            "type": "string"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "targetType",
+            "type": "string"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "targetId",
+            "type": "integer"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "status",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "properties": {
+                "current": {
+                  "type": "integer"
+                },
+                "records": {
+                  "items": {
+                    "properties": {
+                      "createTime": {
+                        "type": "string"
+                      },
+                      "createdBy": {
+                        "type": "string"
+                      },
+                      "expireTime": {
+                        "type": "string"
+                      },
+                      "lastResetTime": {
+                        "type": "string"
+                      },
+                      "quotaMillionTokens": {
+                        "type": "number"
+                      },
+                      "resetPolicy": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "type": "string"
+                      },
+                      "subjectName": {
+                        "type": "string"
+                      },
+                      "subjectType": {
+                        "type": "string"
+                      },
+                      "targetCode": {
+                        "type": "string"
+                      },
+                      "targetName": {
+                        "type": "string"
+                      },
+                      "targetType": {
+                        "type": "string"
+                      },
+                      "updateTime": {
+                        "type": "string"
+                      },
+                      "usedMillionTokens": {
+                        "type": "number"
+                      },
+                      "uuid": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "uuid",
+                      "subjectType",
+                      "subjectName",
+                      "targetType",
+                      "targetName",
+                      "targetCode",
+                      "quotaMillionTokens",
+                      "usedMillionTokens",
+                      "resetPolicy",
+                      "lastResetTime",
+                      "expireTime",
+                      "status",
+                      "createdBy",
+                      "createTime",
+                      "updateTime"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "size": {
+                  "type": "integer"
+                },
+                "total": {
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "schemes": [
+          "https"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "ListGrants",
+        "tags": [
+          "v1/ai"
+        ]
+      },
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "接口权限编码:v1:ai:createGrant",
+        "operationId": "v1/AiCreateGrant",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "properties": {
+                "expireTime": {
+                  "type": "string"
+                },
+                "quotaMillionTokens": {
+                  "type": "number"
+                },
+                "resetPolicy": {
+                  "default": "never",
+                  "example": "never",
+                  "type": "string"
+                },
+                "status": {
+                  "default": "1",
+                  "example": "1",
+                  "type": "string"
+                },
+                "subjectType": {
+                  "type": "string"
+                },
+                "subjectUuid": {
+                  "type": "string"
+                },
+                "targetId": {
+                  "type": "integer"
+                },
+                "targetType": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "subjectType",
+                "subjectUuid",
+                "targetType",
+                "targetId",
+                "quotaMillionTokens"
+              ],
+              "type": "object"
+            }
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "properties": {
+                "createTime": {
+                  "type": "string"
+                },
+                "createdBy": {
+                  "type": "string"
+                },
+                "expireTime": {
+                  "type": "string"
+                },
+                "lastResetTime": {
+                  "type": "string"
+                },
+                "quotaMillionTokens": {
+                  "type": "number"
+                },
+                "resetPolicy": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "subjectName": {
+                  "type": "string"
+                },
+                "subjectType": {
+                  "type": "string"
+                },
+                "targetCode": {
+                  "type": "string"
+                },
+                "targetName": {
+                  "type": "string"
+                },
+                "targetType": {
+                  "type": "string"
+                },
+                "updateTime": {
+                  "type": "string"
+                },
+                "usedMillionTokens": {
+                  "type": "number"
+                },
+                "uuid": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "schemes": [
+          "https"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "CreateGrant",
+        "tags": [
+          "v1/ai"
+        ]
+      }
+    },
+    "/api/v1/admin/ai/grants/{uuid}": {
+      "delete": {
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "description": "接口权限编码:v1:ai:deleteGrant",
+        "operationId": "v1/AiDeleteGrant",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uuid",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object"
+            }
+          }
+        },
+        "schemes": [
+          "https"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "DeleteGrant",
+        "tags": [
+          "v1/ai"
+        ]
+      },
+      "put": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "接口权限编码:v1:ai:updateGrant",
+        "operationId": "v1/AiUpdateGrant",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uuid",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "properties": {
+                "expireTime": {
+                  "type": "string"
+                },
+                "quotaMillionTokens": {
+                  "type": "number"
+                },
+                "resetPolicy": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "properties": {
+                "createTime": {
+                  "type": "string"
+                },
+                "createdBy": {
+                  "type": "string"
+                },
+                "expireTime": {
+                  "type": "string"
+                },
+                "lastResetTime": {
+                  "type": "string"
+                },
+                "quotaMillionTokens": {
+                  "type": "number"
+                },
+                "resetPolicy": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "subjectName": {
+                  "type": "string"
+                },
+                "subjectType": {
+                  "type": "string"
+                },
+                "targetCode": {
+                  "type": "string"
+                },
+                "targetName": {
+                  "type": "string"
+                },
+                "targetType": {
+                  "type": "string"
+                },
+                "updateTime": {
+                  "type": "string"
+                },
+                "usedMillionTokens": {
+                  "type": "number"
+                },
+                "uuid": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "schemes": [
+          "https"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "UpdateGrant",
+        "tags": [
+          "v1/ai"
+        ]
+      }
+    },
+    "/api/v1/admin/ai/grants/{uuid}/reset": {
+      "post": {
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "description": "接口权限编码:v1:ai:resetGrant",
+        "operationId": "v1/AiResetGrant",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uuid",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "properties": {
+                "usedMillionTokens": {
+                  "type": "number"
+                },
+                "uuid": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "schemes": [
+          "https"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "ResetGrant",
+        "tags": [
+          "v1/ai"
+        ]
+      }
+    },
+    "/api/v1/admin/ai/models": {
+      "get": {
+        "description": "接口权限编码:v1:ai:listModels",
+        "operationId": "v1/AiListModels",
+        "parameters": [
+          {
+            "allowEmptyValue": true,
+            "default": 1,
+            "in": "query",
+            "name": "current",
+            "type": "integer"
+          },
+          {
+            "allowEmptyValue": true,
+            "default": 10,
+            "in": "query",
+            "name": "size",
+            "type": "integer"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "providerId",
+            "type": "integer"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "code",
+            "type": "string"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "apiProtocol",
+            "type": "string"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "supportFunctionCall",
+            "type": "integer"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "supportThinking",
+            "type": "integer"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "supportVision",
+            "type": "integer"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "supportPrefixCache",
+            "type": "integer"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "status",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "properties": {
+                "current": {
+                  "type": "integer"
+                },
+                "records": {
+                  "items": {
+                    "properties": {
+                      "apiProtocol": {
+                        "type": "string"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "contextWindow": {
+                        "type": "integer"
+                      },
+                      "createTime": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "integer"
+                      },
+                      "maxOutputTokens": {
+                        "type": "integer"
+                      },
+                      "modelName": {
+                        "type": "string"
+                      },
+                      "modelOptions": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "providerCode": {
+                        "type": "string"
+                      },
+                      "providerId": {
+                        "type": "integer"
+                      },
+                      "providerName": {
+                        "type": "string"
+                      },
+                      "serverTools": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "status": {
+                        "type": "integer"
+                      },
+                      "supportFunctionCall": {
+                        "type": "integer"
+                      },
+                      "supportPrefixCache": {
+                        "type": "integer"
+                      },
+                      "supportThinking": {
+                        "type": "integer"
+                      },
+                      "supportVision": {
+                        "type": "integer"
+                      },
+                      "temperature": {
+                        "type": "number"
+                      },
+                      "topP": {
+                        "type": "number"
+                      },
+                      "updateTime": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "providerId",
+                      "providerCode",
+                      "providerName",
+                      "code",
+                      "name",
+                      "modelName",
+                      "apiProtocol",
+                      "contextWindow",
+                      "maxOutputTokens",
+                      "supportFunctionCall",
+                      "supportThinking",
+                      "supportVision",
+                      "supportPrefixCache",
+                      "serverTools",
+                      "temperature",
+                      "topP",
+                      "modelOptions",
+                      "status",
+                      "createTime",
+                      "updateTime"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "size": {
+                  "type": "integer"
+                },
+                "total": {
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "schemes": [
+          "https"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "ListModels",
+        "tags": [
+          "v1/ai"
+        ]
+      },
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "接口权限编码:v1:ai:createModel",
+        "operationId": "v1/AiCreateModel",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "properties": {
+                "apiProtocol": {
+                  "default": "default",
+                  "example": "default",
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "contextWindow": {
+                  "default": 32768,
+                  "example": 32768,
+                  "type": "integer"
+                },
+                "maxOutputTokens": {
+                  "default": 0,
+                  "example": 0,
+                  "type": "integer"
+                },
+                "modelName": {
+                  "type": "string"
+                },
+                "modelOptions": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "providerId": {
+                  "type": "integer"
+                },
+                "serverTools": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "status": {
+                  "default": 1,
+                  "example": 1,
+                  "type": "integer"
+                },
+                "supportFunctionCall": {
+                  "default": 1,
+                  "example": 1,
+                  "type": "integer"
+                },
+                "supportPrefixCache": {
+                  "default": 0,
+                  "example": 0,
+                  "type": "integer"
+                },
+                "supportThinking": {
+                  "default": 0,
+                  "example": 0,
+                  "type": "integer"
+                },
+                "supportVision": {
+                  "default": 0,
+                  "example": 0,
+                  "type": "integer"
+                },
+                "temperature": {
+                  "default": -1,
+                  "example": -1,
+                  "type": "number"
+                },
+                "topP": {
+                  "default": -1,
+                  "example": -1,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "providerId",
+                "code",
+                "name",
+                "modelName"
+              ],
+              "type": "object"
+            }
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "properties": {
+                "apiProtocol": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "contextWindow": {
+                  "type": "integer"
+                },
+                "createTime": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "maxOutputTokens": {
+                  "type": "integer"
+                },
+                "modelName": {
+                  "type": "string"
+                },
+                "modelOptions": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "providerCode": {
+                  "type": "string"
+                },
+                "providerId": {
+                  "type": "integer"
+                },
+                "providerName": {
+                  "type": "string"
+                },
+                "serverTools": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "status": {
+                  "type": "integer"
+                },
+                "supportFunctionCall": {
+                  "type": "integer"
+                },
+                "supportPrefixCache": {
+                  "type": "integer"
+                },
+                "supportThinking": {
+                  "type": "integer"
+                },
+                "supportVision": {
+                  "type": "integer"
+                },
+                "temperature": {
+                  "type": "number"
+                },
+                "topP": {
+                  "type": "number"
+                },
+                "updateTime": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "schemes": [
+          "https"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "CreateModel",
+        "tags": [
+          "v1/ai"
+        ]
+      }
+    },
+    "/api/v1/admin/ai/models/{id}": {
+      "delete": {
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "description": "接口权限编码:v1:ai:deleteModel",
+        "operationId": "v1/AiDeleteModel",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object"
+            }
+          }
+        },
+        "schemes": [
+          "https"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "DeleteModel",
+        "tags": [
+          "v1/ai"
+        ]
+      },
+      "put": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "接口权限编码:v1:ai:updateModel",
+        "operationId": "v1/AiUpdateModel",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "properties": {
+                "apiProtocol": {
+                  "type": "string"
+                },
+                "contextWindow": {
+                  "type": "integer"
+                },
+                "maxOutputTokens": {
+                  "type": "integer"
+                },
+                "modelName": {
+                  "type": "string"
+                },
+                "modelOptions": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "providerId": {
+                  "type": "integer"
+                },
+                "serverTools": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "status": {
+                  "type": "integer"
+                },
+                "supportFunctionCall": {
+                  "type": "integer"
+                },
+                "supportPrefixCache": {
+                  "type": "integer"
+                },
+                "supportThinking": {
+                  "type": "integer"
+                },
+                "supportVision": {
+                  "type": "integer"
+                },
+                "temperature": {
+                  "type": "number"
+                },
+                "topP": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "name",
+                "modelName"
+              ],
+              "type": "object"
+            }
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "properties": {
+                "apiProtocol": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "contextWindow": {
+                  "type": "integer"
+                },
+                "createTime": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "maxOutputTokens": {
+                  "type": "integer"
+                },
+                "modelName": {
+                  "type": "string"
+                },
+                "modelOptions": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "providerCode": {
+                  "type": "string"
+                },
+                "providerId": {
+                  "type": "integer"
+                },
+                "providerName": {
+                  "type": "string"
+                },
+                "serverTools": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "status": {
+                  "type": "integer"
+                },
+                "supportFunctionCall": {
+                  "type": "integer"
+                },
+                "supportPrefixCache": {
+                  "type": "integer"
+                },
+                "supportThinking": {
+                  "type": "integer"
+                },
+                "supportVision": {
+                  "type": "integer"
+                },
+                "temperature": {
+                  "type": "number"
+                },
+                "topP": {
+                  "type": "number"
+                },
+                "updateTime": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "schemes": [
+          "https"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "UpdateModel",
+        "tags": [
+          "v1/ai"
+        ]
+      }
+    },
+    "/api/v1/admin/ai/models/{id}/test": {
+      "post": {
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "description": "接口权限编码:v1:ai:testModel",
+        "operationId": "v1/AiTestModel",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "properties": {
+                "errorMessage": {
+                  "type": "string"
+                },
+                "finishReason": {
+                  "type": "string"
+                },
+                "latencyMs": {
+                  "type": "integer"
+                },
+                "model": {
+                  "properties": {
+                    "apiProtocol": {
+                      "type": "string"
+                    },
+                    "driver": {
+                      "type": "string"
+                    },
+                    "providerCode": {
+                      "type": "string"
+                    },
+                    "providerName": {
+                      "type": "string"
+                    },
+                    "upstreamModelName": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "providerCode",
+                    "providerName",
+                    "driver",
+                    "apiProtocol",
+                    "upstreamModelName"
+                  ],
+                  "type": "object"
+                },
+                "requestId": {
+                  "type": "string"
+                },
+                "success": {
+                  "type": "boolean"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "schemes": [
+          "https"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "TestModel",
+        "tags": [
+          "v1/ai"
+        ]
+      }
+    },
+    "/api/v1/admin/ai/providers": {
+      "get": {
+        "description": "接口权限编码:v1:ai:listProviders",
+        "operationId": "v1/AiListProviders",
+        "parameters": [
+          {
+            "allowEmptyValue": true,
+            "default": 1,
+            "in": "query",
+            "name": "current",
+            "type": "integer"
+          },
+          {
+            "allowEmptyValue": true,
+            "default": 10,
+            "in": "query",
+            "name": "size",
+            "type": "integer"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "code",
+            "type": "string"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "driver",
+            "type": "string"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "status",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "properties": {
+                "current": {
+                  "type": "integer"
+                },
+                "records": {
+                  "items": {
+                    "properties": {
+                      "apiKey": {
+                        "type": "string"
+                      },
+                      "baseUrl": {
+                        "type": "string"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "createTime": {
+                        "type": "string"
+                      },
+                      "customHeaders": {
+                        "type": "string"
+                      },
+                      "driver": {
+                        "type": "string"
+                      },
+                      "extraAuth": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "integer"
+                      },
+                      "modelCount": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "providerOptions": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "type": "integer"
+                      },
+                      "timeoutSec": {
+                        "type": "integer"
+                      },
+                      "updateTime": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "code",
+                      "name",
+                      "driver",
+                      "baseUrl",
+                      "apiKey",
+                      "extraAuth",
+                      "timeoutSec",
+                      "customHeaders",
+                      "providerOptions",
+                      "status",
+                      "createTime",
+                      "updateTime",
+                      "modelCount"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "size": {
+                  "type": "integer"
+                },
+                "total": {
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "schemes": [
+          "https"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "ListProviders",
+        "tags": [
+          "v1/ai"
+        ]
+      },
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "接口权限编码:v1:ai:createProvider",
+        "operationId": "v1/AiCreateProvider",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "properties": {
+                "apiKey": {
+                  "type": "string"
+                },
+                "baseUrl": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "customHeaders": {
+                  "type": "string"
+                },
+                "driver": {
+                  "type": "string"
+                },
+                "extraAuth": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "providerOptions": {
+                  "type": "string"
+                },
+                "status": {
+                  "default": 1,
+                  "example": 1,
+                  "type": "integer"
+                },
+                "timeoutSec": {
+                  "default": 60,
+                  "example": 60,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "code",
+                "name",
+                "driver"
+              ],
+              "type": "object"
+            }
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "properties": {
+                "apiKey": {
+                  "type": "string"
+                },
+                "baseUrl": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "createTime": {
+                  "type": "string"
+                },
+                "customHeaders": {
+                  "type": "string"
+                },
+                "driver": {
+                  "type": "string"
+                },
+                "extraAuth": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "providerOptions": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "integer"
+                },
+                "timeoutSec": {
+                  "type": "integer"
+                },
+                "updateTime": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "schemes": [
+          "https"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "CreateProvider",
+        "tags": [
+          "v1/ai"
+        ]
+      }
+    },
+    "/api/v1/admin/ai/providers/{id}": {
+      "delete": {
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "description": "接口权限编码:v1:ai:deleteProvider",
+        "operationId": "v1/AiDeleteProvider",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object"
+            }
+          }
+        },
+        "schemes": [
+          "https"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "DeleteProvider",
+        "tags": [
+          "v1/ai"
+        ]
+      },
+      "put": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "接口权限编码:v1:ai:updateProvider",
+        "operationId": "v1/AiUpdateProvider",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "properties": {
+                "apiKey": {
+                  "type": "string"
+                },
+                "baseUrl": {
+                  "type": "string"
+                },
+                "customHeaders": {
+                  "type": "string"
+                },
+                "extraAuth": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "providerOptions": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "integer"
+                },
+                "timeoutSec": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object"
+            }
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "properties": {
+                "apiKey": {
+                  "type": "string"
+                },
+                "baseUrl": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "createTime": {
+                  "type": "string"
+                },
+                "customHeaders": {
+                  "type": "string"
+                },
+                "driver": {
+                  "type": "string"
+                },
+                "extraAuth": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "providerOptions": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "integer"
+                },
+                "timeoutSec": {
+                  "type": "integer"
+                },
+                "updateTime": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "schemes": [
+          "https"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "UpdateProvider",
+        "tags": [
+          "v1/ai"
+        ]
+      }
+    },
+    "/api/v1/admin/ai/providers/{id}/status": {
+      "patch": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "接口权限编码:v1:ai:updateProviderStatus",
+        "operationId": "v1/AiUpdateProviderStatus",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "properties": {
+                "status": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "status"
+              ],
+              "type": "object"
+            }
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "status": {
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "schemes": [
+          "https"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "UpdateProviderStatus",
+        "tags": [
+          "v1/ai"
+        ]
+      }
+    },
+    "/api/v1/ai/available-models": {
+      "get": {
+        "description": "接口权限编码:v1:ai:listAvailableModels",
+        "operationId": "v1/AiListAvailableModels",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "properties": {
+                "models": {
+                  "items": {
+                    "properties": {
+                      "apiProtocol": {
+                        "type": "string"
+                      },
+                      "contextWindow": {
+                        "type": "integer"
+                      },
+                      "driver": {
+                        "type": "string"
+                      },
+                      "expireTime": {
+                        "type": "string"
+                      },
+                      "grantId": {
+                        "type": "integer"
+                      },
+                      "grantSource": {
+                        "type": "string"
+                      },
+                      "grantUuid": {
+                        "type": "string"
+                      },
+                      "isAvailable": {
+                        "type": "integer"
+                      },
+                      "maxOutputTokens": {
+                        "type": "integer"
+                      },
+                      "modelCode": {
+                        "type": "string"
+                      },
+                      "modelId": {
+                        "type": "integer"
+                      },
+                      "modelName": {
+                        "type": "string"
+                      },
+                      "providerCode": {
+                        "type": "string"
+                      },
+                      "providerId": {
+                        "type": "integer"
+                      },
+                      "providerName": {
+                        "type": "string"
+                      },
+                      "quotaMillionTokens": {
+                        "type": "number"
+                      },
+                      "remainingMillionTokens": {
+                        "type": "number"
+                      },
+                      "resetPolicy": {
+                        "type": "string"
+                      },
+                      "serverTools": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "supportFunctionCall": {
+                        "type": "integer"
+                      },
+                      "supportPrefixCache": {
+                        "type": "integer"
+                      },
+                      "supportThinking": {
+                        "type": "integer"
+                      },
+                      "supportVision": {
+                        "type": "integer"
+                      },
+                      "targetType": {
+                        "type": "string"
+                      },
+                      "usedMillionTokens": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "modelId",
+                      "modelCode",
+                      "modelName",
+                      "providerId",
+                      "providerCode",
+                      "providerName",
+                      "driver",
+                      "apiProtocol",
+                      "contextWindow",
+                      "maxOutputTokens",
+                      "supportFunctionCall",
+                      "supportThinking",
+                      "supportVision",
+                      "supportPrefixCache",
+                      "serverTools",
+                      "grantId",
+                      "grantUuid",
+                      "grantSource",
+                      "targetType",
+                      "quotaMillionTokens",
+                      "usedMillionTokens",
+                      "remainingMillionTokens",
+                      "isAvailable",
+                      "resetPolicy",
+                      "expireTime"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "schemes": [
+          "https"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "ListAvailableModels",
+        "tags": [
+          "v1/ai"
+        ]
+      }
+    },
+    "/api/v1/ai/usage-logs": {
+      "get": {
+        "description": "接口权限编码:v1:ai:listUsageLogs",
+        "operationId": "v1/AiListUsageLogs",
+        "parameters": [
+          {
+            "allowEmptyValue": true,
+            "default": 1,
+            "in": "query",
+            "name": "current",
+            "type": "integer"
+          },
+          {
+            "allowEmptyValue": true,
+            "default": 10,
+            "in": "query",
+            "name": "size",
+            "type": "integer"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "modelCode",
+            "type": "string"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "agentCode",
+            "type": "string"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "status",
+            "type": "string"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "isStream",
+            "type": "integer"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "startTime",
+            "type": "string"
+          },
+          {
+            "allowEmptyValue": true,
+            "in": "query",
+            "name": "endTime",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "properties": {
+                "current": {
+                  "type": "integer"
+                },
+                "records": {
+                  "items": {
+                    "properties": {
+                      "agentCode": {
+                        "type": "string"
+                      },
+                      "cachedTokens": {
+                        "type": "integer"
+                      },
+                      "completionTokens": {
+                        "type": "integer"
+                      },
+                      "createTime": {
+                        "type": "string"
+                      },
+                      "errorMsg": {
+                        "type": "string"
+                      },
+                      "isStream": {
+                        "type": "integer"
+                      },
+                      "latencyMs": {
+                        "type": "integer"
+                      },
+                      "modelCode": {
+                        "type": "string"
+                      },
+                      "modelName": {
+                        "type": "string"
+                      },
+                      "promptTokens": {
+                        "type": "integer"
+                      },
+                      "reasoningTokens": {
+                        "type": "integer"
+                      },
+                      "requestUuid": {
+                        "type": "string"
+                      },
+                      "sessionId": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "type": "string"
+                      },
+                      "totalTokens": {
+                        "type": "integer"
+                      },
+                      "upstreamRequestId": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "requestUuid",
+                      "upstreamRequestId",
+                      "modelCode",
+                      "modelName",
+                      "agentCode",
+                      "sessionId",
+                      "isStream",
+                      "promptTokens",
+                      "completionTokens",
+                      "cachedTokens",
+                      "reasoningTokens",
+                      "totalTokens",
+                      "latencyMs",
+                      "status",
+                      "errorMsg",
+                      "createTime"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "size": {
+                  "type": "integer"
+                },
+                "stats": {
+                  "properties": {
+                    "cachedMillionTokens": {
+                      "type": "number"
+                    },
+                    "callCount": {
+                      "type": "integer"
+                    },
+                    "completionMillionTokens": {
+                      "type": "number"
+                    },
+                    "promptMillionTokens": {
+                      "type": "number"
+                    },
+                    "reasoningMillionTokens": {
+                      "type": "number"
+                    },
+                    "totalMillionTokens": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "callCount",
+                    "promptMillionTokens",
+                    "completionMillionTokens",
+                    "cachedMillionTokens",
+                    "reasoningMillionTokens",
+                    "totalMillionTokens"
+                  ],
+                  "type": "object"
+                },
+                "total": {
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "schemes": [
+          "https"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "ListUsageLogs",
+        "tags": [
+          "v1/ai"
+        ]
+      }
+    },
     "/api/v1/auth/code-login": {
       "post": {
         "consumes": [
