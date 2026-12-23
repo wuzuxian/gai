@@ -172,6 +172,12 @@ const local: App.I18n.Schema = {
     'manage_user-detail': '用户详情',
     manage_role: '角色管理',
     manage_menu: '菜单管理',
+    ai: 'AI模型管理',
+    ai_provider: '模型组管理',
+    ai_model: '模型管理',
+    ai_grant: '权限配额管理',
+    ai_available: '可用模型',
+    ai_usage: '调用记录',
     exception: '异常页',
     exception_403: '403',
     exception_404: '404',
@@ -196,6 +202,26 @@ const local: App.I18n.Schema = {
         add: '新增角色',
         delete: '删除角色',
         edit: '编辑角色'
+      }
+    },
+    ai: {
+      provider: {
+        createProvider: '新增模型组',
+        updateProvider: '编辑模型组',
+        updateProviderStatus: '启用/禁用模型组',
+        deleteProvider: '删除模型组'
+      },
+      model: {
+        createModel: '新增模型',
+        updateModel: '编辑模型',
+        deleteModel: '删除模型',
+        testModel: '连通性测试模型'
+      },
+      grant: {
+        createGrant: '新增授权',
+        updateGrant: '编辑授权',
+        deleteGrant: '撤销授权',
+        resetGrant: '重置额度'
       }
     }
   },
@@ -275,10 +301,310 @@ const local: App.I18n.Schema = {
         desc2: '2024 年 10 月 14 号创建了开源项目 jzero-admin!',
         desc3: '2025 年不断的改进完善ing!',
         desc4: '2025 年 11 月 30 号创建了开源项目 jzero-intellij!',
-        desc5: '2026 年 01 月 01 号发布了 jzero v1.0.0!',
+        desc5: '2026 年 01 月 01 号发布了 jzero v1.0.0!'
       },
       creativity: '创意'
     },
+    ai: {
+      common: {
+        unlimited: '不限制',
+        permanent: '永久有效',
+        enable: '启用',
+        disable: '禁用',
+        supported: '支持',
+        unsupported: '不支持',
+        resetPolicy: {
+          never: '永久总额度',
+          monthly: '每月重置',
+          daily: '每日重置'
+        },
+        subjectType: {
+          role: '角色',
+          user: '用户'
+        },
+        targetType: {
+          provider: '模型组',
+          model: '模型'
+        },
+        protocol: {
+          default: '默认',
+          responses: 'Responses',
+          chat: 'Chat'
+        },
+        callStatus: {
+          success: '成功',
+          failed: '失败',
+          quotaExceeded: '配额超限'
+        },
+        stream: {
+          streaming: '流式',
+          sync: '同步'
+        }
+      },
+      provider: {
+        title: '模型组管理',
+        search: {
+          code: '标识',
+          codePlaceholder: '请输入提供商标识',
+          name: '名称',
+          namePlaceholder: '请输入提供商名称',
+          driver: '驱动类型',
+          driverPlaceholder: '请选择驱动类型',
+          status: '状态',
+          statusPlaceholder: '请选择状态'
+        },
+        columns: {
+          index: '序号',
+          code: '标识',
+          name: '名称',
+          driver: '驱动类型',
+          baseUrl: '网关地址',
+          apiKey: 'API Key',
+          timeoutSec: '超时(秒)',
+          modelCount: '模型数量',
+          status: '状态',
+          updateTime: '更新时间',
+          operate: '操作'
+        },
+        action: {
+          edit: '编辑',
+          enable: '启用',
+          disable: '禁用',
+          delete: '删除'
+        },
+        deleteWithModels: '该模型组下存在模型，请先删除全部模型',
+        statusUpdateSuccess: '状态更新成功',
+        form: {
+          createTitle: '新增模型组',
+          editTitle: '编辑模型组',
+          code: '提供商唯一标识',
+          codePlaceholder: '如 volc-prod、anthropic-main',
+          name: '展示名称',
+          namePlaceholder: '请输入展示名称',
+          driver: '驱动类型',
+          driverPlaceholder: '请选择驱动类型',
+          baseUrl: '网关地址',
+          baseUrlPlaceholder: '留空使用厂商官方地址',
+          apiKey: 'API Key',
+          apiKeyPlaceholder: '请输入 API Key',
+          apiKeyEditPlaceholder: '留空或保持掩码则保留原密钥',
+          timeoutSec: '请求超时(秒)',
+          timeoutSecPlaceholder: '请输入超时时间',
+          status: '状态',
+          extraAuth: '扩展鉴权',
+          extraAuthPlaceholder: 'JSON 对象，如 {"access_key":"","secret_key":""}',
+          customHeaders: '公共请求头',
+          customHeadersPlaceholder: 'JSON 对象，如 {"X-Custom-Header":"value"}',
+          providerOptions: '模型组参数',
+          providerOptionsPlaceholder: 'JSON 对象，如 {"region":"cn-beijing"}',
+          timeoutPositive: '超时时间必须大于 0',
+          invalidJsonObject: '请输入合法的 JSON 对象'
+        }
+      },
+      model: {
+        title: '模型管理',
+        search: {
+          provider: '所属模型组',
+          providerPlaceholder: '请选择模型组',
+          code: '模型标识',
+          codePlaceholder: '请输入模型标识',
+          name: '模型名称',
+          namePlaceholder: '请输入模型名称',
+          protocol: '接口协议',
+          protocolPlaceholder: '请选择接口协议',
+          function: 'Function',
+          functionPlaceholder: '支持Function',
+          thinking: 'Thinking',
+          thinkingPlaceholder: '支持深度思考',
+          vision: 'Vision',
+          visionPlaceholder: '支持图像输入',
+          prefixCache: '前缀缓存',
+          prefixCachePlaceholder: '支持前缀缓存',
+          status: '状态',
+          statusPlaceholder: '请选择状态',
+          driver: '驱动类型',
+          driverPlaceholder: '由模型组决定'
+        },
+        columns: {
+          index: '序号',
+          name: '模型名称',
+          code: '模型标识',
+          provider: '所属模型组',
+          modelName: '上游模型名',
+          protocol: '协议',
+          contextWindow: '上下文窗口',
+          capabilities: '能力',
+          status: '状态',
+          updateTime: '更新时间',
+          operate: '操作'
+        },
+        action: {
+          test: '测试',
+          edit: '编辑',
+          delete: '删除'
+        },
+        deleteConfirm: '确认删除吗？',
+        deleteSuccess: '删除成功',
+        testSuccess: '连通性测试通过，耗时 {latency}ms',
+        testSuccessWithRequestId: '连通性测试通过，耗时 {latency}ms，RequestID: {requestId}',
+        testFailedTitle: '连通性测试失败',
+        unknownError: '未知错误',
+        form: {
+          createTitle: '新增模型',
+          editTitle: '编辑模型',
+          provider: '所属模型组',
+          providerPlaceholder: '请选择模型组',
+          code: '模型标识',
+          codePlaceholder: '如 doubao-pro-chat',
+          name: '展示名称',
+          namePlaceholder: '请输入展示名称',
+          modelName: '上游模型名',
+          modelNamePlaceholder: '如 gpt-4o / ep-20241216xxxx',
+          protocol: '接口协议',
+          protocolPlaceholder: '请选择接口协议',
+          contextWindow: '上下文窗口',
+          contextWindowPositive: '上下文窗口必须大于 0',
+          maxOutputTokens: '最大输出Token',
+          maxOutputTokensPlaceholder: '0 表示模型默认',
+          function: 'Function调用',
+          thinking: '深度思考',
+          vision: '图像输入',
+          prefixCache: '前缀缓存',
+          temperature: '采样温度',
+          temperaturePlaceholder: '-1 表示模型默认',
+          temperatureInvalid: 'temperature 需为 -1 或 0~2',
+          topP: 'Top P',
+          topPPlaceholder: '-1 表示模型默认',
+          topPInvalid: 'topP 需为 -1 或 0~1',
+          status: '状态',
+          serverTools: '内置工具',
+          serverToolsPlaceholder: '多个用英文逗号分隔，如 web_search,code_execution',
+          modelOptions: '模型专属配置',
+          modelOptionsPlaceholder: 'JSON 对象，如 {"enable_thinking":true}',
+          invalidJsonObject: '请输入合法的 JSON 对象'
+        }
+      },
+      grant: {
+        title: '权限与配额管理',
+        search: {
+          subjectType: '主体类型',
+          subjectTypePlaceholder: '请选择主体类型',
+          subject: '主体',
+          subjectPlaceholder: '请选择主体',
+          targetType: '客体类型',
+          targetTypePlaceholder: '请选择客体类型',
+          target: '客体',
+          targetPlaceholder: '请选择客体',
+          status: '状态',
+          statusPlaceholder: '请选择状态'
+        },
+        columns: {
+          index: '序号',
+          subject: '授权主体',
+          target: '授权客体',
+          quota: '总配额',
+          used: '已用',
+          remaining: '剩余',
+          resetPolicy: '重置策略',
+          expireTime: '过期时间',
+          status: '状态',
+          operate: '操作'
+        },
+        action: {
+          edit: '编辑',
+          resetQuota: '重置额度',
+          revoke: '撤销'
+        },
+        resetConfirm: '确认清零该授权的已用额度吗？',
+        revokeConfirm: '确认撤销该授权吗？',
+        resetSuccess: '已清零已用额度',
+        revokeSuccess: '撤销成功',
+        form: {
+          createTitle: '新增授权',
+          editTitle: '编辑授权',
+          subjectType: '主体类型',
+          subjectTypePlaceholder: '请选择主体类型',
+          subject: '授权主体',
+          subjectPlaceholder: '请选择角色/用户',
+          targetType: '客体类型',
+          targetTypePlaceholder: '请选择客体类型',
+          target: '授权客体',
+          targetPlaceholder: '请选择模型组/模型',
+          quota: '配额(百万Token)',
+          quotaPlaceholder: '-1 不限制，0 禁止使用',
+          resetPolicy: '重置策略',
+          resetPolicyPlaceholder: '请选择重置策略',
+          expireTime: '过期时间',
+          expireTimePlaceholder: 'yyyy-MM-dd HH:mm:ss，留空表示永久有效',
+          status: '状态',
+          currentStrategy: '当前策略：{policy}，已用 {used} M',
+          quotaRequired: '请输入配额',
+          quotaInvalid: '配额只能为 -1（不限制）、0（禁止）或正数',
+          expireTimeInvalid: '时间格式应为 yyyy-MM-dd HH:mm:ss'
+        }
+      },
+      available: {
+        title: '我的可用模型',
+        columns: {
+          modelName: '模型名称',
+          modelCode: '模型标识',
+          provider: '提供商',
+          driverProtocol: '驱动/协议',
+          contextWindow: '上下文窗口',
+          capabilities: '能力矩阵',
+          grantSource: '授权来源',
+          quota: '总配额',
+          used: '已用',
+          remaining: '剩余',
+          availableStatus: '可用状态',
+          resetPolicy: '重置策略',
+          expireTime: '过期时间'
+        },
+        available: '可调用',
+        exhausted: '额度耗尽'
+      },
+      usage: {
+        title: '调用记录',
+        statTitle: 'Token 消耗统计',
+        logsTitle: '调用记录',
+        search: {
+          modelCode: '模型标识',
+          modelCodePlaceholder: '请输入模型标识',
+          agentCode: 'Agent标识',
+          agentCodePlaceholder: '请输入Agent标识',
+          status: '状态',
+          statusPlaceholder: '请选择状态',
+          stream: '调用方式',
+          streamPlaceholder: '请选择调用方式',
+          startTime: '开始时间',
+          endTime: '结束时间',
+          timePlaceholder: 'yyyy-MM-dd HH:mm:ss'
+        },
+        columns: {
+          index: '序号',
+          model: '模型',
+          agent: 'Agent/会话',
+          stream: '调用方式',
+          totalTokens: 'Token 明细',
+          latency: '耗时(ms)',
+          status: '状态',
+          errorMsg: '失败原因',
+          createTime: '调用时间'
+        },
+        stats: {
+          callCount: '调用总次数',
+          promptTokens: '输入 Token (百万)',
+          completionTokens: '输出 Token (百万)',
+          cachedTokens: '缓存命中 Token (百万)',
+          reasoningTokens: '推理 Token (百万)',
+          totalTokens: '总计 Token (百万)'
+        },
+        total: '总计：{total}',
+        inputOutput: '输入 {input} / 输出 {output}',
+        cacheReasoning: '缓存 {cached} / 推理 {reasoning}'
+      }
+    },
+
     manage: {
       common: {
         status: {

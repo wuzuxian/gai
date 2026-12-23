@@ -2,3 +2,4 @@
 deploy/docker-compose/mysql/data
 deploy/docker-compose/postgres/data
 .openidea
+.run

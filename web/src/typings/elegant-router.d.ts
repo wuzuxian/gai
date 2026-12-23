@@ -33,6 +33,12 @@ declare module "@elegant-router/types" {
     "404": "/404";
     "500": "/500";
     "about": "/about";
+    "ai": "/ai";
+    "ai_available": "/ai/available";
+    "ai_grant": "/ai/grant";
+    "ai_model": "/ai/model";
+    "ai_provider": "/ai/provider";
+    "ai_usage": "/ai/usage";
     "home": "/home";
     "iframe-page": "/iframe-page/:url";
     "login": "/login/:module(pwd-login|code-login|register|reset-pwd|bind-wechat)?";
@@ -89,6 +95,7 @@ declare module "@elegant-router/types" {
     | "404"
     | "500"
     | "about"
+    | "ai"
     | "home"
     | "iframe-page"
     | "login"
@@ -118,6 +125,11 @@ declare module "@elegant-router/types" {
     | "iframe-page"
     | "login"
     | "about"
+    | "ai_available"
+    | "ai_grant"
+    | "ai_model"
+    | "ai_provider"
+    | "ai_usage"
     | "home"
     | "manage_menu"
     | "manage_role"

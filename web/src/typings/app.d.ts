@@ -419,6 +419,26 @@ declare namespace App {
             edit: string;
           };
         };
+        ai: {
+          provider: {
+            createProvider: string;
+            updateProvider: string;
+            updateProviderStatus: string;
+            deleteProvider: string;
+          };
+          model: {
+            createModel: string;
+            updateModel: string;
+            deleteModel: string;
+            testModel: string;
+          };
+          grant: {
+            createGrant: string;
+            updateGrant: string;
+            deleteGrant: string;
+            resetGrant: string;
+          };
+        };
       };
       page: {
         login: {
@@ -499,6 +519,306 @@ declare namespace App {
           };
           creativity: string;
         };
+        ai: {
+          common: {
+            unlimited: string;
+            permanent: string;
+            enable: string;
+            disable: string;
+            supported: string;
+            unsupported: string;
+            resetPolicy: {
+              never: string;
+              monthly: string;
+              daily: string;
+            };
+            subjectType: {
+              role: string;
+              user: string;
+            };
+            targetType: {
+              provider: string;
+              model: string;
+            };
+            protocol: {
+              default: string;
+              responses: string;
+              chat: string;
+            };
+            callStatus: {
+              success: string;
+              failed: string;
+              quotaExceeded: string;
+            };
+            stream: {
+              streaming: string;
+              sync: string;
+            };
+          };
+          provider: {
+            title: string;
+            search: {
+              code: string;
+              codePlaceholder: string;
+              name: string;
+              namePlaceholder: string;
+              driver: string;
+              driverPlaceholder: string;
+              status: string;
+              statusPlaceholder: string;
+            };
+            columns: {
+              index: string;
+              code: string;
+              name: string;
+              driver: string;
+              baseUrl: string;
+              apiKey: string;
+              timeoutSec: string;
+              modelCount: string;
+              status: string;
+              updateTime: string;
+              operate: string;
+            };
+            action: {
+              edit: string;
+              enable: string;
+              disable: string;
+              delete: string;
+            };
+            deleteWithModels: string;
+            statusUpdateSuccess: string;
+            form: {
+              createTitle: string;
+              editTitle: string;
+              code: string;
+              codePlaceholder: string;
+              name: string;
+              namePlaceholder: string;
+              driver: string;
+              driverPlaceholder: string;
+              baseUrl: string;
+              baseUrlPlaceholder: string;
+              apiKey: string;
+              apiKeyPlaceholder: string;
+              apiKeyEditPlaceholder: string;
+              timeoutSec: string;
+              timeoutSecPlaceholder: string;
+              status: string;
+              extraAuth: string;
+              extraAuthPlaceholder: string;
+              customHeaders: string;
+              customHeadersPlaceholder: string;
+              providerOptions: string;
+              providerOptionsPlaceholder: string;
+              timeoutPositive: string;
+              invalidJsonObject: string;
+            };
+          };
+          model: {
+            title: string;
+            search: {
+              provider: string;
+              providerPlaceholder: string;
+              code: string;
+              codePlaceholder: string;
+              name: string;
+              namePlaceholder: string;
+              protocol: string;
+              protocolPlaceholder: string;
+              function: string;
+              functionPlaceholder: string;
+              thinking: string;
+              thinkingPlaceholder: string;
+              vision: string;
+              visionPlaceholder: string;
+              prefixCache: string;
+              prefixCachePlaceholder: string;
+              status: string;
+              statusPlaceholder: string;
+              driver: string;
+              driverPlaceholder: string;
+            };
+            columns: {
+              index: string;
+              name: string;
+              code: string;
+              provider: string;
+              modelName: string;
+              protocol: string;
+              contextWindow: string;
+              capabilities: string;
+              status: string;
+              updateTime: string;
+              operate: string;
+            };
+            action: {
+              test: string;
+              edit: string;
+              delete: string;
+            };
+            deleteConfirm: string;
+            deleteSuccess: string;
+            testSuccess: string;
+            testSuccessWithRequestId: string;
+            testFailedTitle: string;
+            unknownError: string;
+            form: {
+              createTitle: string;
+              editTitle: string;
+              provider: string;
+              providerPlaceholder: string;
+              code: string;
+              codePlaceholder: string;
+              name: string;
+              namePlaceholder: string;
+              modelName: string;
+              modelNamePlaceholder: string;
+              protocol: string;
+              protocolPlaceholder: string;
+              contextWindow: string;
+              contextWindowPositive: string;
+              maxOutputTokens: string;
+              maxOutputTokensPlaceholder: string;
+              function: string;
+              thinking: string;
+              vision: string;
+              prefixCache: string;
+              temperature: string;
+              temperaturePlaceholder: string;
+              temperatureInvalid: string;
+              topP: string;
+              topPPlaceholder: string;
+              topPInvalid: string;
+              status: string;
+              serverTools: string;
+              serverToolsPlaceholder: string;
+              modelOptions: string;
+              modelOptionsPlaceholder: string;
+              invalidJsonObject: string;
+            };
+          };
+          grant: {
+            title: string;
+            search: {
+              subjectType: string;
+              subjectTypePlaceholder: string;
+              subject: string;
+              subjectPlaceholder: string;
+              targetType: string;
+              targetTypePlaceholder: string;
+              target: string;
+              targetPlaceholder: string;
+              status: string;
+              statusPlaceholder: string;
+            };
+            columns: {
+              index: string;
+              subject: string;
+              target: string;
+              quota: string;
+              used: string;
+              remaining: string;
+              resetPolicy: string;
+              expireTime: string;
+              status: string;
+              operate: string;
+            };
+            action: {
+              edit: string;
+              resetQuota: string;
+              revoke: string;
+            };
+            resetConfirm: string;
+            revokeConfirm: string;
+            resetSuccess: string;
+            revokeSuccess: string;
+            form: {
+              createTitle: string;
+              editTitle: string;
+              subjectType: string;
+              subjectTypePlaceholder: string;
+              subject: string;
+              subjectPlaceholder: string;
+              targetType: string;
+              targetTypePlaceholder: string;
+              target: string;
+              targetPlaceholder: string;
+              quota: string;
+              quotaPlaceholder: string;
+              resetPolicy: string;
+              resetPolicyPlaceholder: string;
+              expireTime: string;
+              expireTimePlaceholder: string;
+              status: string;
+              currentStrategy: string;
+              quotaRequired: string;
+              quotaInvalid: string;
+              expireTimeInvalid: string;
+            };
+          };
+          available: {
+            title: string;
+            columns: {
+              modelName: string;
+              modelCode: string;
+              provider: string;
+              driverProtocol: string;
+              contextWindow: string;
+              capabilities: string;
+              grantSource: string;
+              quota: string;
+              used: string;
+              remaining: string;
+              availableStatus: string;
+              resetPolicy: string;
+              expireTime: string;
+            };
+            available: string;
+            exhausted: string;
+          };
+          usage: {
+            title: string;
+            statTitle: string;
+            logsTitle: string;
+            search: {
+              modelCode: string;
+              modelCodePlaceholder: string;
+              agentCode: string;
+              agentCodePlaceholder: string;
+              status: string;
+              statusPlaceholder: string;
+              stream: string;
+              streamPlaceholder: string;
+              startTime: string;
+              endTime: string;
+              timePlaceholder: string;
+            };
+            columns: {
+              index: string;
+              model: string;
+              agent: string;
+              stream: string;
+              totalTokens: string;
+              latency: string;
+              status: string;
+              errorMsg: string;
+              createTime: string;
+            };
+            stats: {
+              callCount: string;
+              promptTokens: string;
+              completionTokens: string;
+              cachedTokens: string;
+              reasoningTokens: string;
+              totalTokens: string;
+            };
+            total: string;
+            inputOutput: string;
+            cacheReasoning: string;
+          };
+        };
+
         manage: {
           common: {
             status: {

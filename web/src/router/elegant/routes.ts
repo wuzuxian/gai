@@ -51,6 +51,77 @@ export const generatedRoutes: GeneratedRoute[] = [
     }
   },
   {
+    name: 'ai',
+    path: '/ai',
+    component: 'layout.base',
+    meta: {
+      title: 'ai',
+      i18nKey: 'route.ai',
+      icon: 'mdi:robot-outline',
+      order: 8
+    },
+    children: [
+      {
+        name: 'ai_available',
+        path: '/ai/available',
+        component: 'view.ai_available',
+        meta: {
+          title: 'ai_available',
+          i18nKey: 'route.ai_available',
+          icon: 'mdi:format-list-checks',
+          order: 4
+        }
+      },
+      {
+        name: 'ai_grant',
+        path: '/ai/grant',
+        component: 'view.ai_grant',
+        meta: {
+          title: 'ai_grant',
+          i18nKey: 'route.ai_grant',
+          icon: 'mdi:shield-account-outline',
+          order: 3,
+          keepAlive: true
+        }
+      },
+      {
+        name: 'ai_model',
+        path: '/ai/model',
+        component: 'view.ai_model',
+        meta: {
+          title: 'ai_model',
+          i18nKey: 'route.ai_model',
+          icon: 'mdi:cube-outline',
+          order: 2,
+          keepAlive: true
+        }
+      },
+      {
+        name: 'ai_provider',
+        path: '/ai/provider',
+        component: 'view.ai_provider',
+        meta: {
+          title: 'ai_provider',
+          i18nKey: 'route.ai_provider',
+          icon: 'mdi:server-network',
+          order: 1,
+          keepAlive: true
+        }
+      },
+      {
+        name: 'ai_usage',
+        path: '/ai/usage',
+        component: 'view.ai_usage',
+        meta: {
+          title: 'ai_usage',
+          i18nKey: 'route.ai_usage',
+          icon: 'mdi:history',
+          order: 5
+        }
+      }
+    ]
+  },
+  {
     name: 'home',
     path: '/home',
     component: 'layout.base$view.home',

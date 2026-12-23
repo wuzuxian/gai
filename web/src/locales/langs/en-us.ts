@@ -172,6 +172,12 @@ const local: App.I18n.Schema = {
     'manage_user-detail': 'User Detail',
     manage_role: 'Role Manage',
     manage_menu: 'Menu Manage',
+    ai: 'AI Model',
+    ai_provider: 'Provider Manage',
+    ai_model: 'Model Manage',
+    ai_grant: 'Grant Manage',
+    ai_available: 'Available Models',
+    ai_usage: 'Usage Logs',
     exception: 'Exception',
     exception_403: '403',
     exception_404: '404',
@@ -196,6 +202,26 @@ const local: App.I18n.Schema = {
         add: 'Add Role',
         edit: 'Edit Role',
         delete: 'Delete Role'
+      }
+    },
+    ai: {
+      provider: {
+        createProvider: 'Create Provider',
+        updateProvider: 'Update Provider',
+        updateProviderStatus: 'Toggle Provider Status',
+        deleteProvider: 'Delete Provider'
+      },
+      model: {
+        createModel: 'Create Model',
+        updateModel: 'Update Model',
+        deleteModel: 'Delete Model',
+        testModel: 'Test Model'
+      },
+      grant: {
+        createGrant: 'Create Grant',
+        updateGrant: 'Update Grant',
+        deleteGrant: 'Delete Grant',
+        resetGrant: 'Reset Grant'
       }
     }
   },
@@ -271,7 +297,7 @@ const local: App.I18n.Schema = {
       projectNews: {
         title: 'Project News',
         moreNews: 'More News',
-         desc1: 'Created the open source project jzero on April 07, 2024!',
+        desc1: 'Created the open source project jzero on April 07, 2024!',
         desc2: 'Created the open source project jzero-admin on October 14, 2024!',
         desc3: 'Continuously improving and perfecting in 2025!',
         desc4: 'Created the open source project jzero-intellij on November 30, 2025!',
@@ -279,6 +305,306 @@ const local: App.I18n.Schema = {
       },
       creativity: 'Creativity'
     },
+    ai: {
+      common: {
+        unlimited: 'Unlimited',
+        permanent: 'Permanent',
+        enable: 'Enable',
+        disable: 'Disable',
+        supported: 'Supported',
+        unsupported: 'Not Supported',
+        resetPolicy: {
+          never: 'Lifetime Quota',
+          monthly: 'Monthly Reset',
+          daily: 'Daily Reset'
+        },
+        subjectType: {
+          role: 'Role',
+          user: 'User'
+        },
+        targetType: {
+          provider: 'Provider',
+          model: 'Model'
+        },
+        protocol: {
+          default: 'Default',
+          responses: 'Responses',
+          chat: 'Chat'
+        },
+        callStatus: {
+          success: 'Success',
+          failed: 'Failed',
+          quotaExceeded: 'Quota Exceeded'
+        },
+        stream: {
+          streaming: 'Streaming',
+          sync: 'Sync'
+        }
+      },
+      provider: {
+        title: 'Provider Management',
+        search: {
+          code: 'Code',
+          codePlaceholder: 'Please enter provider code',
+          name: 'Name',
+          namePlaceholder: 'Please enter provider name',
+          driver: 'Driver Type',
+          driverPlaceholder: 'Please select driver type',
+          status: 'Status',
+          statusPlaceholder: 'Please select status'
+        },
+        columns: {
+          index: 'Index',
+          code: 'Code',
+          name: 'Name',
+          driver: 'Driver Type',
+          baseUrl: 'Base URL',
+          apiKey: 'API Key',
+          timeoutSec: 'Timeout (s)',
+          modelCount: 'Model Count',
+          status: 'Status',
+          updateTime: 'Updated At',
+          operate: 'Operate'
+        },
+        action: {
+          edit: 'Edit',
+          enable: 'Enable',
+          disable: 'Disable',
+          delete: 'Delete'
+        },
+        deleteWithModels: 'Models exist under this provider. Delete all models first.',
+        statusUpdateSuccess: 'Status updated',
+        form: {
+          createTitle: 'Create Provider',
+          editTitle: 'Edit Provider',
+          code: 'Provider Code',
+          codePlaceholder: 'e.g. volc-prod, anthropic-main',
+          name: 'Display Name',
+          namePlaceholder: 'Please enter display name',
+          driver: 'Driver Type',
+          driverPlaceholder: 'Please select driver type',
+          baseUrl: 'Base URL',
+          baseUrlPlaceholder: 'Leave blank to use the vendor default URL',
+          apiKey: 'API Key',
+          apiKeyPlaceholder: 'Please enter API Key',
+          apiKeyEditPlaceholder: 'Leave blank or keep the mask to retain the existing key',
+          timeoutSec: 'Request Timeout (s)',
+          timeoutSecPlaceholder: 'Please enter timeout',
+          status: 'Status',
+          extraAuth: 'Extended Auth',
+          extraAuthPlaceholder: 'JSON object, e.g. {"access_key":"","secret_key":""}',
+          customHeaders: 'Custom Headers',
+          customHeadersPlaceholder: 'JSON object, e.g. {"X-Custom-Header":"value"}',
+          providerOptions: 'Provider Options',
+          providerOptionsPlaceholder: 'JSON object, e.g. {"region":"cn-beijing"}',
+          timeoutPositive: 'Timeout must be greater than 0',
+          invalidJsonObject: 'Please enter a valid JSON object'
+        }
+      },
+      model: {
+        title: 'Model Management',
+        search: {
+          provider: 'Provider',
+          providerPlaceholder: 'Please select a provider',
+          code: 'Model Code',
+          codePlaceholder: 'Please enter model code',
+          name: 'Model Name',
+          namePlaceholder: 'Please enter model name',
+          protocol: 'API Protocol',
+          protocolPlaceholder: 'Please select API protocol',
+          function: 'Function',
+          functionPlaceholder: 'Supports Function Calling',
+          thinking: 'Thinking',
+          thinkingPlaceholder: 'Supports Reasoning',
+          vision: 'Vision',
+          visionPlaceholder: 'Supports Image Input',
+          prefixCache: 'Prefix Cache',
+          prefixCachePlaceholder: 'Supports Prefix Cache',
+          status: 'Status',
+          statusPlaceholder: 'Please select status',
+          driver: 'Driver Type',
+          driverPlaceholder: 'Determined by provider'
+        },
+        columns: {
+          index: 'Index',
+          name: 'Model Name',
+          code: 'Model Code',
+          provider: 'Provider',
+          modelName: 'Upstream Model',
+          protocol: 'Protocol',
+          contextWindow: 'Context Window',
+          capabilities: 'Capabilities',
+          status: 'Status',
+          updateTime: 'Updated At',
+          operate: 'Operate'
+        },
+        action: {
+          test: 'Test',
+          edit: 'Edit',
+          delete: 'Delete'
+        },
+        deleteConfirm: 'Are you sure you want to delete?',
+        deleteSuccess: 'Delete Success',
+        testSuccess: 'Connectivity test passed in {latency}ms',
+        testSuccessWithRequestId: 'Connectivity test passed in {latency}ms, RequestID: {requestId}',
+        testFailedTitle: 'Connectivity Test Failed',
+        unknownError: 'Unknown error',
+        form: {
+          createTitle: 'Create Model',
+          editTitle: 'Edit Model',
+          provider: 'Provider',
+          providerPlaceholder: 'Please select a provider',
+          code: 'Model Code',
+          codePlaceholder: 'e.g. doubao-pro-chat',
+          name: 'Display Name',
+          namePlaceholder: 'Please enter display name',
+          modelName: 'Upstream Model',
+          modelNamePlaceholder: 'e.g. gpt-4o / ep-20241216xxxx',
+          protocol: 'API Protocol',
+          protocolPlaceholder: 'Please select API protocol',
+          contextWindow: 'Context Window',
+          contextWindowPositive: 'Context window must be greater than 0',
+          maxOutputTokens: 'Max Output Tokens',
+          maxOutputTokensPlaceholder: '0 uses the model default',
+          function: 'Function Calling',
+          thinking: 'Reasoning',
+          vision: 'Image Input',
+          prefixCache: 'Prefix Cache',
+          temperature: 'Temperature',
+          temperaturePlaceholder: '-1 uses the model default',
+          temperatureInvalid: 'Temperature must be -1 or between 0 and 2',
+          topP: 'Top P',
+          topPPlaceholder: '-1 uses the model default',
+          topPInvalid: 'Top P must be -1 or between 0 and 1',
+          status: 'Status',
+          serverTools: 'Built-in Tools',
+          serverToolsPlaceholder: 'Comma-separated, e.g. web_search,code_execution',
+          modelOptions: 'Model Options',
+          modelOptionsPlaceholder: 'JSON object, e.g. {"enable_thinking":true}',
+          invalidJsonObject: 'Please enter a valid JSON object'
+        }
+      },
+      grant: {
+        title: 'Permissions & Quotas',
+        search: {
+          subjectType: 'Subject Type',
+          subjectTypePlaceholder: 'Please select subject type',
+          subject: 'Subject',
+          subjectPlaceholder: 'Please select a subject',
+          targetType: 'Target Type',
+          targetTypePlaceholder: 'Please select target type',
+          target: 'Target',
+          targetPlaceholder: 'Please select a target',
+          status: 'Status',
+          statusPlaceholder: 'Please select status'
+        },
+        columns: {
+          index: 'Index',
+          subject: 'Subject',
+          target: 'Target',
+          quota: 'Total Quota',
+          used: 'Used',
+          remaining: 'Remaining',
+          resetPolicy: 'Reset Policy',
+          expireTime: 'Expires At',
+          status: 'Status',
+          operate: 'Operate'
+        },
+        action: {
+          edit: 'Edit',
+          resetQuota: 'Reset Quota',
+          revoke: 'Revoke'
+        },
+        resetConfirm: 'Are you sure you want to reset the used quota for this grant?',
+        revokeConfirm: 'Are you sure you want to revoke this grant?',
+        resetSuccess: 'Used quota has been reset',
+        revokeSuccess: 'Grant revoked',
+        form: {
+          createTitle: 'Create Grant',
+          editTitle: 'Edit Grant',
+          subjectType: 'Subject Type',
+          subjectTypePlaceholder: 'Please select subject type',
+          subject: 'Subject',
+          subjectPlaceholder: 'Please select a role/user',
+          targetType: 'Target Type',
+          targetTypePlaceholder: 'Please select target type',
+          target: 'Target',
+          targetPlaceholder: 'Please select a provider/model',
+          quota: 'Quota (Million Tokens)',
+          quotaPlaceholder: '-1 unlimited, 0 disabled, or a positive number',
+          resetPolicy: 'Reset Policy',
+          resetPolicyPlaceholder: 'Please select reset policy',
+          expireTime: 'Expires At',
+          expireTimePlaceholder: 'yyyy-MM-dd HH:mm:ss; leave blank for permanent',
+          status: 'Status',
+          currentStrategy: 'Current policy: {policy}, used {used} M',
+          quotaRequired: 'Please enter quota',
+          quotaInvalid: 'Quota must be -1 (unlimited), 0 (disabled), or a positive number',
+          expireTimeInvalid: 'Time format must be yyyy-MM-dd HH:mm:ss'
+        }
+      },
+      available: {
+        title: 'My Available Models',
+        columns: {
+          modelName: 'Model Name',
+          modelCode: 'Model Code',
+          provider: 'Provider',
+          driverProtocol: 'Driver / Protocol',
+          contextWindow: 'Context Window',
+          capabilities: 'Capabilities',
+          grantSource: 'Grant Source',
+          quota: 'Total Quota',
+          used: 'Used',
+          remaining: 'Remaining',
+          availableStatus: 'Availability',
+          resetPolicy: 'Reset Policy',
+          expireTime: 'Expires At'
+        },
+        available: 'Available',
+        exhausted: 'Quota Exhausted'
+      },
+      usage: {
+        title: 'Usage Logs',
+        statTitle: 'Token Usage Statistics',
+        logsTitle: 'Call Logs',
+        search: {
+          modelCode: 'Model Code',
+          modelCodePlaceholder: 'Please enter model code',
+          agentCode: 'Agent Code',
+          agentCodePlaceholder: 'Please enter agent code',
+          status: 'Status',
+          statusPlaceholder: 'Please select status',
+          stream: 'Call Mode',
+          streamPlaceholder: 'Please select call mode',
+          startTime: 'Start Time',
+          endTime: 'End Time',
+          timePlaceholder: 'yyyy-MM-dd HH:mm:ss'
+        },
+        columns: {
+          index: 'Index',
+          model: 'Model',
+          agent: 'Agent / Session',
+          stream: 'Call Mode',
+          totalTokens: 'Token Details',
+          latency: 'Latency (ms)',
+          status: 'Status',
+          errorMsg: 'Failure Reason',
+          createTime: 'Called At'
+        },
+        stats: {
+          callCount: 'Total Calls',
+          promptTokens: 'Input Tokens (M)',
+          completionTokens: 'Output Tokens (M)',
+          cachedTokens: 'Cached Tokens (M)',
+          reasoningTokens: 'Reasoning Tokens (M)',
+          totalTokens: 'Total Tokens (M)'
+        },
+        total: 'Total: {total}',
+        inputOutput: 'Input {input} / Output {output}',
+        cacheReasoning: 'Cached {cached} / Reasoning {reasoning}'
+      }
+    },
+
     manage: {
       common: {
         status: {

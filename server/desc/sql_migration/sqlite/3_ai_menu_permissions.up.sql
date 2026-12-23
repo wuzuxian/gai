@@ -1,0 +1,83 @@
+-- AI模型管理: 菜单与按钮权限
+-- 目录/页面菜单 + 操作按钮权限, 并授予内置超级管理员角色 (R_SUPER)
+
+DELETE FROM manage_role_menu WHERE menu_uuid IN (
+    '114c8eb9-1263-4bcd-a922-eca9ca3094b4',
+    '207de937-ebd8-443b-a20a-7fe6c716e290',
+    'c499d689-13c7-4304-a3d1-b7fc2aa4c7a4',
+    'acf5172f-490a-4fa6-8e97-d3ad112fd1cf',
+    '8edb7dbb-b4c4-4e18-9ad0-d94f79f5f022',
+    'b48ce6e8-e645-40f8-9f30-782e8f73c61e',
+    '85733ead-9d5a-4800-be07-43dc274e2637',
+    'b91b4723-3283-4b55-b9b9-9b2fe5f36fd2',
+    '7556fc99-163d-456b-aba4-c2c3f484c693',
+    '1aead735-0d57-4288-ae90-f049474051bd',
+    '6077e453-8347-4c37-a0e6-72b0d16482b2',
+    'af931391-f1ec-4a45-a77a-85f57c6209d1',
+    'ae8d8747-2bc1-4f00-913e-ae268fa8717a',
+    '2b3faa12-98d9-422f-9dc0-e019c3503c4c',
+    '172d3afe-e381-4019-b7a3-c48089d7c50b',
+    'dd11be5c-e9f2-4773-934c-42374ed555b1',
+    'b7d47b61-8bf2-45c4-867f-a3dde4f96ba1',
+    '12d839a2-f8da-4c85-99e4-a8631803b667'
+);
+DELETE FROM manage_menu WHERE uuid IN (
+    '114c8eb9-1263-4bcd-a922-eca9ca3094b4',
+    '207de937-ebd8-443b-a20a-7fe6c716e290',
+    'c499d689-13c7-4304-a3d1-b7fc2aa4c7a4',
+    'acf5172f-490a-4fa6-8e97-d3ad112fd1cf',
+    '8edb7dbb-b4c4-4e18-9ad0-d94f79f5f022',
+    'b48ce6e8-e645-40f8-9f30-782e8f73c61e',
+    '85733ead-9d5a-4800-be07-43dc274e2637',
+    'b91b4723-3283-4b55-b9b9-9b2fe5f36fd2',
+    '7556fc99-163d-456b-aba4-c2c3f484c693',
+    '1aead735-0d57-4288-ae90-f049474051bd',
+    '6077e453-8347-4c37-a0e6-72b0d16482b2',
+    'af931391-f1ec-4a45-a77a-85f57c6209d1',
+    'ae8d8747-2bc1-4f00-913e-ae268fa8717a',
+    '2b3faa12-98d9-422f-9dc0-e019c3503c4c',
+    '172d3afe-e381-4019-b7a3-c48089d7c50b',
+    'dd11be5c-e9f2-4773-934c-42374ed555b1',
+    'b7d47b61-8bf2-45c4-867f-a3dde4f96ba1',
+    '12d839a2-f8da-4c85-99e4-a8631803b667'
+);
+
+INSERT INTO manage_menu (uuid, create_time, update_time, status, parent_uuid, menu_type, menu_name, hide_in_menu, active_menu, "order", route_name, route_path, component, icon, icon_type, i18n_key, keep_alive, href, multi_tab, fixed_index_in_tab, query, permissions, constant, button_code) VALUES
+    ('114c8eb9-1263-4bcd-a922-eca9ca3094b4','2026-12-23 15:00:00','2026-12-23 15:00:00','1','','1','AI模型管理',0,'',3,'ai','/ai','layout.base','mdi:robot-outline','1','route.ai',0,'',0,0,'[]','[]',0,''),
+    ('207de937-ebd8-443b-a20a-7fe6c716e290','2026-12-23 15:00:00','2026-12-23 15:00:00','1','114c8eb9-1263-4bcd-a922-eca9ca3094b4','2','模型组管理',0,'',1,'ai_provider','/ai/provider','view.ai_provider','mdi:server-network','1','route.ai_provider',1,'',0,0,'[]','[{"code":"v1:ai:listProviders","desc":"模型组列表"}]',0,''),
+    ('c499d689-13c7-4304-a3d1-b7fc2aa4c7a4','2026-12-23 15:00:00','2026-12-23 15:00:00','1','114c8eb9-1263-4bcd-a922-eca9ca3094b4','2','模型管理',0,'',2,'ai_model','/ai/model','view.ai_model','mdi:cube-outline','1','route.ai_model',1,'',0,0,'[]','[{"code":"v1:ai:listModels","desc":"模型列表"}]',0,''),
+    ('acf5172f-490a-4fa6-8e97-d3ad112fd1cf','2026-12-23 15:00:00','2026-12-23 15:00:00','1','114c8eb9-1263-4bcd-a922-eca9ca3094b4','2','权限配额管理',0,'',3,'ai_grant','/ai/grant','view.ai_grant','mdi:shield-account-outline','1','route.ai_grant',1,'',0,0,'[]','[{"code":"v1:ai:listGrants","desc":"授权列表"}]',0,''),
+    ('8edb7dbb-b4c4-4e18-9ad0-d94f79f5f022','2026-12-23 15:00:00','2026-12-23 15:00:00','1','114c8eb9-1263-4bcd-a922-eca9ca3094b4','2','可用模型',0,'',4,'ai_available','/ai/available','view.ai_available','mdi:format-list-checks','1','route.ai_available',0,'',0,0,'[]','[{"code":"v1:ai:listAvailableModels","desc":"可用模型列表"}]',0,''),
+    ('b48ce6e8-e645-40f8-9f30-782e8f73c61e','2026-12-23 15:00:00','2026-12-23 15:00:00','1','114c8eb9-1263-4bcd-a922-eca9ca3094b4','2','调用记录',0,'',5,'ai_usage','/ai/usage','view.ai_usage','mdi:history','1','route.ai_usage',0,'',0,0,'[]','[{"code":"v1:ai:listUsageLogs","desc":"调用记录列表"}]',0,''),
+    ('85733ead-9d5a-4800-be07-43dc274e2637','2026-12-23 15:00:00','2026-12-23 15:00:00','1','207de937-ebd8-443b-a20a-7fe6c716e290','3','新增模型组',0,'',0,'','','','','1','button.ai.provider.createProvider',0,'',0,0,'[]','[{"code":"v1:ai:createProvider","desc":"新增模型组"}]',0,'v1:ai:createProvider'),
+    ('b91b4723-3283-4b55-b9b9-9b2fe5f36fd2','2026-12-23 15:00:00','2026-12-23 15:00:00','1','207de937-ebd8-443b-a20a-7fe6c716e290','3','编辑模型组',0,'',1,'','','','','1','button.ai.provider.updateProvider',0,'',0,0,'[]','[{"code":"v1:ai:updateProvider","desc":"编辑模型组"}]',0,'v1:ai:updateProvider'),
+    ('7556fc99-163d-456b-aba4-c2c3f484c693','2026-12-23 15:00:00','2026-12-23 15:00:00','1','207de937-ebd8-443b-a20a-7fe6c716e290','3','启用/禁用模型组',0,'',2,'','','','','1','button.ai.provider.updateProviderStatus',0,'',0,0,'[]','[{"code":"v1:ai:updateProviderStatus","desc":"启用或禁用模型组"}]',0,'v1:ai:updateProviderStatus'),
+    ('1aead735-0d57-4288-ae90-f049474051bd','2026-12-23 15:00:00','2026-12-23 15:00:00','1','207de937-ebd8-443b-a20a-7fe6c716e290','3','删除模型组',0,'',3,'','','','','1','button.ai.provider.deleteProvider',0,'',0,0,'[]','[{"code":"v1:ai:deleteProvider","desc":"删除模型组"}]',0,'v1:ai:deleteProvider'),
+    ('6077e453-8347-4c37-a0e6-72b0d16482b2','2026-12-23 15:00:00','2026-12-23 15:00:00','1','c499d689-13c7-4304-a3d1-b7fc2aa4c7a4','3','新增模型',0,'',0,'','','','','1','button.ai.model.createModel',0,'',0,0,'[]','[{"code":"v1:ai:createModel","desc":"新增模型"}]',0,'v1:ai:createModel'),
+    ('af931391-f1ec-4a45-a77a-85f57c6209d1','2026-12-23 15:00:00','2026-12-23 15:00:00','1','c499d689-13c7-4304-a3d1-b7fc2aa4c7a4','3','编辑模型',0,'',1,'','','','','1','button.ai.model.updateModel',0,'',0,0,'[]','[{"code":"v1:ai:updateModel","desc":"编辑模型"}]',0,'v1:ai:updateModel'),
+    ('ae8d8747-2bc1-4f00-913e-ae268fa8717a','2026-12-23 15:00:00','2026-12-23 15:00:00','1','c499d689-13c7-4304-a3d1-b7fc2aa4c7a4','3','删除模型',0,'',2,'','','','','1','button.ai.model.deleteModel',0,'',0,0,'[]','[{"code":"v1:ai:deleteModel","desc":"删除模型"}]',0,'v1:ai:deleteModel'),
+    ('2b3faa12-98d9-422f-9dc0-e019c3503c4c','2026-12-23 15:00:00','2026-12-23 15:00:00','1','c499d689-13c7-4304-a3d1-b7fc2aa4c7a4','3','测试模型',0,'',3,'','','','','1','button.ai.model.testModel',0,'',0,0,'[]','[{"code":"v1:ai:testModel","desc":"连通性测试模型"}]',0,'v1:ai:testModel'),
+    ('172d3afe-e381-4019-b7a3-c48089d7c50b','2026-12-23 15:00:00','2026-12-23 15:00:00','1','acf5172f-490a-4fa6-8e97-d3ad112fd1cf','3','新增授权',0,'',0,'','','','','1','button.ai.grant.createGrant',0,'',0,0,'[]','[{"code":"v1:ai:createGrant","desc":"新增授权"}]',0,'v1:ai:createGrant'),
+    ('dd11be5c-e9f2-4773-934c-42374ed555b1','2026-12-23 15:00:00','2026-12-23 15:00:00','1','acf5172f-490a-4fa6-8e97-d3ad112fd1cf','3','编辑授权',0,'',1,'','','','','1','button.ai.grant.updateGrant',0,'',0,0,'[]','[{"code":"v1:ai:updateGrant","desc":"编辑授权"}]',0,'v1:ai:updateGrant'),
+    ('b7d47b61-8bf2-45c4-867f-a3dde4f96ba1','2026-12-23 15:00:00','2026-12-23 15:00:00','1','acf5172f-490a-4fa6-8e97-d3ad112fd1cf','3','撤销授权',0,'',2,'','','','','1','button.ai.grant.deleteGrant',0,'',0,0,'[]','[{"code":"v1:ai:deleteGrant","desc":"撤销授权"}]',0,'v1:ai:deleteGrant'),
+    ('12d839a2-f8da-4c85-99e4-a8631803b667','2026-12-23 15:00:00','2026-12-23 15:00:00','1','acf5172f-490a-4fa6-8e97-d3ad112fd1cf','3','重置额度',0,'',3,'','','','','1','button.ai.grant.resetGrant',0,'',0,0,'[]','[{"code":"v1:ai:resetGrant","desc":"手动重置已用额度"}]',0,'v1:ai:resetGrant');
+
+INSERT INTO manage_role_menu (uuid, create_time, update_time, role_uuid, menu_uuid, is_home) VALUES
+    ('d21873f2-b735-4984-b2c6-38894c321e7c','2026-12-23 15:00:00','2026-12-23 15:00:00','1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d','114c8eb9-1263-4bcd-a922-eca9ca3094b4',0),
+    ('72d394ac-c925-4c34-8ae6-34f014741671','2026-12-23 15:00:00','2026-12-23 15:00:00','1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d','207de937-ebd8-443b-a20a-7fe6c716e290',0),
+    ('5c58df1b-a94c-49a4-87e7-38686a1560c6','2026-12-23 15:00:00','2026-12-23 15:00:00','1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d','c499d689-13c7-4304-a3d1-b7fc2aa4c7a4',0),
+    ('dc60980f-4e71-4df9-89e8-d73f03b99f43','2026-12-23 15:00:00','2026-12-23 15:00:00','1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d','acf5172f-490a-4fa6-8e97-d3ad112fd1cf',0),
+    ('640c7041-9829-4752-9272-0ab33ff9b859','2026-12-23 15:00:00','2026-12-23 15:00:00','1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d','8edb7dbb-b4c4-4e18-9ad0-d94f79f5f022',0),
+    ('5ed351b1-cab1-46bd-bc2d-066029444814','2026-12-23 15:00:00','2026-12-23 15:00:00','1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d','b48ce6e8-e645-40f8-9f30-782e8f73c61e',0),
+    ('1b4f505b-ed51-4690-8c8a-ec54e67605ce','2026-12-23 15:00:00','2026-12-23 15:00:00','1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d','85733ead-9d5a-4800-be07-43dc274e2637',0),
+    ('c4867eb3-c95c-4289-92ac-1974f2e1ca76','2026-12-23 15:00:00','2026-12-23 15:00:00','1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d','b91b4723-3283-4b55-b9b9-9b2fe5f36fd2',0),
+    ('af345dc0-9c2f-452b-b761-b30c506f2dfd','2026-12-23 15:00:00','2026-12-23 15:00:00','1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d','7556fc99-163d-456b-aba4-c2c3f484c693',0),
+    ('16eab99f-e451-4f6b-a5d5-7e40ae83c76c','2026-12-23 15:00:00','2026-12-23 15:00:00','1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d','1aead735-0d57-4288-ae90-f049474051bd',0),
+    ('6d5c8ff8-15a1-42bc-8996-1208940b45e5','2026-12-23 15:00:00','2026-12-23 15:00:00','1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d','6077e453-8347-4c37-a0e6-72b0d16482b2',0),
+    ('bc3e5952-57c6-4ae9-9f61-d97de80be9ad','2026-12-23 15:00:00','2026-12-23 15:00:00','1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d','af931391-f1ec-4a45-a77a-85f57c6209d1',0),
+    ('24bceb3d-ce79-4df2-b337-84cd7ee90083','2026-12-23 15:00:00','2026-12-23 15:00:00','1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d','ae8d8747-2bc1-4f00-913e-ae268fa8717a',0),
+    ('6334629a-e01f-40bc-a812-c4cfc006e06d','2026-12-23 15:00:00','2026-12-23 15:00:00','1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d','2b3faa12-98d9-422f-9dc0-e019c3503c4c',0),
+    ('c6c8e5a2-d80c-49ea-ab07-f9e73f82b0d6','2026-12-23 15:00:00','2026-12-23 15:00:00','1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d','172d3afe-e381-4019-b7a3-c48089d7c50b',0),
+    ('b04c1485-e2ae-4e80-8f2c-1a811e8badfe','2026-12-23 15:00:00','2026-12-23 15:00:00','1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d','dd11be5c-e9f2-4773-934c-42374ed555b1',0),
+    ('a24a0a12-302d-47b8-b968-90f3bafc963f','2026-12-23 15:00:00','2026-12-23 15:00:00','1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d','b7d47b61-8bf2-45c4-867f-a3dde4f96ba1',0),
+    ('82efd931-1d48-4d19-bd99-63e661282957','2026-12-23 15:00:00','2026-12-23 15:00:00','1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d','12d839a2-f8da-4c85-99e4-a8631803b667',0);
